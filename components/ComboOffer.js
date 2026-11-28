@@ -418,13 +418,13 @@ const OfferCard = ({
       <div className="max-w-max md:block hidden">
         <CountdownBadge endDateTime={offer.endDateTime} />
       </div>
-      <div className="relative bg-white pb-2 flex items-center justify-center gap-1 min-h-[120px]">
+      <div className="relative bg-white pb-3 flex items-center justify-center gap-1 min-h-[120px]">
         <div
-          className="group-hover:scale-105 transition-transform duration-200 relative"
+          className="group-hover:scale-105 transition-transform duration-200 relative flex flex-col items-center"
           onClick={() => onOpen(offer)}
         >
           <ProductAvatar product={offer.main_product} className="w-52 h-52 " />
-          <span className="bg-[#F6E27A] absolute -bottom-3 left-1/4 text-[#1F6B3A] text-base font-black px-2.5 py-0.5 rounded-full shadow">
+          <span className="bg-[#F6E27A] relative z-10 -mt-1 text-[#1F6B3A] text-base font-black px-2.5 py-0.5 rounded-full shadow">
             {t("BUY")}
           </span>
         </div>
@@ -449,14 +449,14 @@ const OfferCard = ({
           {offer.free_product.map((fp, i) => (
             <div
               key={i}
-              className="group-hover:scale-105 transition-transform duration-200 delay-75 relative"
+              className="group-hover:scale-105 transition-transform duration-200 delay-75 relative flex flex-col items-center"
             >
               <div
                 className="flex flex-col items-center gap-1.5 flex-shrink-0 absolute "
                 onClick={() => onOpen(offer)}
               ></div>
               <ProductAvatar product={fp.product} className="w-52 h-52" />
-              <span className="bg-green-700 absolute -bottom-3 left-1/4 text-white text-base font-black px-2.5 py-0.5 rounded-full shadow">
+              <span className="bg-green-700 relative z-10 -mt-1 text-white text-base font-black px-2.5 py-0.5 rounded-full shadow">
                 {t("FREE")}
               </span>
             </div>
