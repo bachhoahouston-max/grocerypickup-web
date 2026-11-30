@@ -12,6 +12,7 @@ import {
 } from "../_app";
 import { Api } from "@/services/service";
 import Carousel from "react-multi-carousel";
+import { getProductDetailMedia } from "@/services/productDetailMedia";
 import "react-multi-carousel/lib/styles.css";
 import { produce } from "immer";
 import { FaRegHeart } from "react-icons/fa";
@@ -34,8 +35,6 @@ function ProductDetails(props) {
   const [user, setUser] = useContext(userContext);
   const [productsId, setProductsId] = useState({});
   const [selectedColor, setSelectedColor] = useState("");
-  const [selectedImageList, setSelectedImageList] = useState([]);
-  const [selectedVideoList, setSelectedVideoList] = useState([]);
   const [selectedImage, setSelectedImage] = useState("");
   const [productReviews, setProductReviews] = useState([]);
   const [cartData, setCartData] = useContext(cartContext);
@@ -54,11 +53,7 @@ function ProductDetails(props) {
   const carouselRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // image selection mode
-  const mediaItems = [
-    ...(selectedImageList || []).map((src) => ({ type: "image", src })),
-    ...(selectedVideoList || []).map((src) => ({ type: "video", src })),
-  ];
+  const mediaItems = getProductDetailMedia(productsId);
 
   const handleThumbnailClick = (i) => {
     setActiveSlide(i);
@@ -314,8 +309,6 @@ function ProductDetails(props) {
         res.data.qty = 1;
         res.data.total = (res.data?.our_price * res.data.qty).toFixed(2);
         setProductsId(res.data);
-        setSelectedImageList(res.data?.varients?.[0]?.image || []);
-        setSelectedVideoList(res.data?.varients?.[0]?.video || []);
         setSelectedImage(res.data?.varients?.[0]?.image?.[0] || "");
         setActiveSlide(0);
         setProductReviews(res.data?.reviews);
@@ -552,6 +545,7 @@ function ProductDetails(props) {
                   {/* Main swipeable carousel */}
                   <div className="flex-1 min-w-0">
                     <Carousel
+                      key={productsId._id}
                       ref={carouselRef}
                       className="h-full w-full max-h-[650px]"
                       responsive={responsive}

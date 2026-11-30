@@ -12,6 +12,7 @@ import {
 } from "../_app";
 import { Api, ConstantsUrl, APP_PLATFORM, APP_VERSION } from "@/services/service";
 import { getProductReferralCode } from "@/services/affiliateReferral";
+import { getProductDetailMedia } from "@/services/productDetailMedia";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { produce } from "immer";
@@ -37,8 +38,6 @@ function ProductDetails(props) {
 
   const [productsId, setProductsId] = useState({});
   const [selectedColor, setSelectedColor] = useState(null);
-  const [selectedImageList, setSelectedImageList] = useState([]);
-  const [selectedVideoList, setSelectedVideoList] = useState([]);
   const [selectedImage, setSelectedImage] = useState("");
   const [productReviews, setProductReviews] = useState([]);
   const [productList, setProductList] = useState([]);
@@ -58,11 +57,7 @@ function ProductDetails(props) {
   const carouselRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // image selection mode
-  const mediaItems = [
-    ...(selectedImageList || []).map((src) => ({ type: "image", src })),
-    ...(selectedVideoList || []).map((src) => ({ type: "video", src })),
-  ];
+  const mediaItems = getProductDetailMedia(productsId);
 
   const handleThumbnailClick = (i) => {
     setActiveSlide(i);
@@ -86,8 +81,6 @@ function ProductDetails(props) {
     if (!props?.product) return;
     setProductsId(props.product);
     setSelectedColor(props.product.varients?.[0] || null);
-    setSelectedImageList(props.product.varients?.[0]?.image || []);
-    setSelectedVideoList(props.product.varients?.[0]?.video || []);
     setSelectedImage("");
     setActiveSlide(0);
 
@@ -524,6 +517,7 @@ function ProductDetails(props) {
                     {/* Main swipeable carousel */}
                     <div className="flex-1 min-w-0">
                       <Carousel
+                        key={productsId._id}
                         ref={carouselRef}
                         className="h-full w-full max-h-[650px]"
                         responsive={responsive}
