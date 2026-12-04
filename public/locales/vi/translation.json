@@ -1,4 +1,13 @@
 {
+  "Frequently Bought Together": "Thường được mua cùng",
+  "See all": "Xem tất cả",
+  "Ordering Window Closed": "Đã đóng nhận đơn",
+  "Product Information": "Thông tin sản phẩm",
+  "Reviews": "Đánh giá",
+  "Verified Buyer": "Người mua đã xác minh",
+  "{{name}} is currently closed. Ordering is unavailable right now.": "{{name}} hiện đang đóng cửa. Hiện không thể đặt hàng.",
+  "This item is currently out of stock.": "Sản phẩm này hiện đã hết hàng.",
+  "Product added to cart successfully!": "Đã thêm sản phẩm vào giỏ hàng!",
   "Home": "Trang Chính ",
   "Categories": "Thể loại",
   "See All Categories": "Xem tất cả danh mục",

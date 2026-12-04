@@ -24,6 +24,7 @@ import constant from "@/services/constant";
 import "react-medium-image-zoom/dist/styles.css";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ProductReviews from "@/components/reviews";
+import MobileProductDetail from "@/components/MobileProductDetail";
 import Head from "next/head";
 import Image from "next/image";
 import ImageViewer from 'react-simple-image-viewer';
@@ -441,9 +442,42 @@ function ProductDetails(props) {
           href={`https://www.bachhoahouston.com/product-details/${productsId?.slug}`}
         />
       </Head>
-      <div className="bg-white z-0">
-        <div className="bg-white w-full max-w-7xl mx-auto md:pt-10 pt-14 md:pb-10 pb-5 md:px-0 px-3">
-          <section className="bg-transparent w-full ">
+      <div className="md:bg-white bg-[var(--web-background)] z-0">
+        <div className="md:bg-white w-full max-w-7xl mx-auto md:pt-10 pt-14 md:pb-10 pb-5 md:px-0">
+          {/* Mobile: same layout as the app's product detail screen */}
+          <div className="md:hidden">
+            {productsId?._id && (
+              <MobileProductDetail
+                key={productsId._id}
+                product={productsId}
+                mediaItems={mediaItems}
+                priceSlots={priceSlot}
+                priceIndex={priceIndex}
+                selectedPrice={selectedPrice}
+                onSelectSlot={(slot, i) => {
+                  setSelectedPrice(slot);
+                  setPriceIndex(i);
+                }}
+                isVendorClosed={isVendorClosed}
+                isInCart={isInCart}
+                availableQty={availableQty}
+                onAdd={handleAddToCart}
+                onIncrease={handleIncreaseQty}
+                onDecrease={handleDecreaseQty}
+                onToggleFavourite={addremovefavourite}
+                relatedProducts={productList}
+                reviews={productReviews}
+                seeAllUrl={
+                  categoriesVisible && productsId.category?.slug && productsId.category.isVisible !== false
+                    ? `/categories/${productsId.category.slug}`
+                    : null
+                }
+                loader={props.loader}
+                toaster={props.toaster}
+              />
+            )}
+          </div>
+          <section className="hidden md:block bg-transparent w-full ">
             <div className="flex flex-wrap items-center text-gray-500 text-xs md:text-sm mt-2 mb-2 gap-1 md:ps-4">
               <p className="font-medium cursor-pointer" onClick={() => router.push('/')}>{t("Home")}</p>
               <SlArrowRight className="text-gray-400 w-3 h-3 md:w-4 md:h-4 cursor-pointer" onClick={() => router.push('/')} />
