@@ -23,6 +23,7 @@ import constant from "@/services/constant";
 import "react-medium-image-zoom/dist/styles.css";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ProductReviews from "@/components/reviews";
+import MobileProductDetail from "@/components/MobileProductDetail";
 import Head from "next/head";
 import Image from "next/image";
 
@@ -49,6 +50,7 @@ function ProductDetails(props) {
   const [saleEndTime, setSaleEndTime] = useState(null);
   const [timeRemaining, setTimeRemaining] = useState({});
   const [isSaleActive, setIsSaleActive] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState([]);
 
   const carouselRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -428,6 +430,23 @@ function ProductDetails(props) {
     }
   }, [router.isReady]);
 
+  // Related products for the mobile "Frequently Bought Together" row
+  useEffect(() => {
+    const category = productsId?.category?.slug;
+    if (!category) return;
+    let cancelled = false;
+    setRelatedProducts([]);
+    Api("get", `getProductBycategoryId?category=${category}&product_id=${productsId._id}`, "", router).then(
+      (res) => {
+        if (!cancelled) setRelatedProducts(res?.data?.filter((f) => f._id !== productsId._id) || []);
+      },
+      (err) => console.error(err)
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [productsId?._id]);
+
   return (
     <>
       <Head>
@@ -438,8 +457,8 @@ function ProductDetails(props) {
           href={`https://www.bachhoahouston.com/product-details/${productsId?.slug}`}
         />
       </Head>
-      <div className="bg-white w-full">
-        <section className="bg-white w-full md:pt-10 pt-14 md:pb-5 pb-5 ">
+      <div className="md:bg-white bg-[var(--web-background)] w-full">
+        <section className="md:bg-white w-full md:pt-10 pt-14 md:pb-5 pb-5 ">
           <div className="max-w-7xl  mx-auto w-full md:px-4 px-5">
             {isSaleActive && saleEndTime && (
               <div className="bg-custom-green text-white p-3 rounded-md mb-5 flex justify-between items-center">
@@ -474,7 +493,7 @@ function ProductDetails(props) {
                 </div>
               </div>
             )}
-            <div className="flex flex-wrap items-center text-gray-500 text-xs md:text-sm mt-2 mb-2 gap-1 md:ps-4">
+            <div className="hidden md:flex flex-wrap items-center text-gray-500 text-xs md:text-sm mt-2 mb-2 gap-1 md:ps-4">
               <p className="font-medium cursor-pointer" onClick={() => router.push('/')}>{t("Home")}</p>
               <SlArrowRight className="text-gray-400 w-3 h-3 md:w-4 md:h-4 cursor-pointer" onClick={() => router.push('/')} />
 
@@ -490,7 +509,7 @@ function ProductDetails(props) {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 grid-cols-1 w-full gap-5">
+            <div className="hidden md:grid md:grid-cols-2 w-full gap-5">
               <div className="p-[10px] rounded-[15px]">
                 <div className="flex md:flex-row flex-col-reverse md:gap-4 gap-3">
                   {/* Thumbnail strip */}
@@ -722,14 +741,19 @@ function ProductDetails(props) {
                             <>
                               <div className="bg-custom-green p-2 rounded-full absolute -top-4 -right-4">
                                 <p className="text-white text-center text-[9px] font-medium ">
-                                  {(
-                                    ((parseFloat(prizeSlot.other_price) -
-                                      parseFloat(prizeSlot.our_price)) /
-                                      parseFloat(prizeSlot.other_price)) *
-                                    100
-                                  ).toFixed(2)}
-                                  %<br />
-                                  {t("off")}
+                                  {(() => {
+                                    const percent = `${(
+                                      ((parseFloat(prizeSlot.other_price) -
+                                        parseFloat(prizeSlot.our_price)) /
+                                        parseFloat(prizeSlot.other_price)) *
+                                      100
+                                    ).toFixed(2)}%`;
+                                    return lang === "en" ? (
+                                      <>{percent}<br />{t("off")}</>
+                                    ) : (
+                                      <>{t("off")}<br />{percent}</>
+                                    );
+                                  })()}
                                 </p>
                               </div>
                             </>
@@ -804,7 +828,42 @@ function ProductDetails(props) {
               </div>
             </div>
           </div>
-          <div className="mx-auto md:my-6 my-3 py-4 max-w-7xl md:px-6 xl:px-0 px-6">
+          {/* Mobile: same layout as the app's product detail screen */}
+          <div className="md:hidden">
+            {productsId?._id && (
+              <MobileProductDetail
+                key={productsId._id}
+                product={productsId}
+                mediaItems={mediaItems}
+                priceSlots={prizeSlot?.our_price !== undefined ? [{ ...prizeSlot, isFlashSale: true }] : []}
+                alwaysShowSlots
+                priceIndex={priceIndex}
+                selectedPrice={selectedPrice}
+                onSelectSlot={() => {
+                  setSelectedPrice(prizeSlot);
+                  setPriceIndex(0);
+                }}
+                isVendorClosed={isVendorClosed}
+                isInCart={isInCart}
+                availableQty={availableQty}
+                onAdd={handleAddToCart}
+                onIncrease={handleIncreaseQty}
+                onDecrease={handleDecreaseQty}
+                onToggleFavourite={addremovefavourite}
+                relatedProducts={relatedProducts}
+                reviews={productReviews}
+                seeAllUrl={
+                  categoriesVisible && productsId.category?.slug && productsId.category.isVisible !== false
+                    ? `/categories/${productsId.category.slug}`
+                    : null
+                }
+                loader={props.loader}
+                toaster={props.toaster}
+              />
+            )}
+          </div>
+
+          <div className="hidden md:block mx-auto md:my-6 py-4 max-w-7xl md:px-6 xl:px-0">
             <p className="text-black text-xl md:text-2xl font-bold mb-3">
               {t("About Product")}
             </p>
@@ -868,10 +927,12 @@ function ProductDetails(props) {
             </div>
           </div>
 
-          <ProductReviews
-            productReviews={productReviews}
-            slug={productsId.slug}
-          />
+          <div className="hidden md:block">
+            <ProductReviews
+              productReviews={productReviews}
+              slug={productsId.slug}
+            />
+          </div>
         </section>
       </div>
     </>

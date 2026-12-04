@@ -744,8 +744,11 @@ function ProductDetails(props) {
                                       src="/star.png"
                                     />
                                     <p className="text-white text-center text-[9px] font-medium absolute -top-[2px] right-[2px]">
-                                      {percentageDifference?.toFixed(2)}%<br />
-                                      {t("off")}
+                                      {lang === "en" ? (
+                                        <>{percentageDifference?.toFixed(2)}%<br />{t("off")}</>
+                                      ) : (
+                                        <>{t("off")}<br />{percentageDifference?.toFixed(2)}%</>
+                                      )}
                                     </p>
                                   </>
                                 )}

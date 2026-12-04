@@ -1,5 +1,6 @@
 {
   "Frequently Bought Together": "Frequently Bought Together",
+  "Sale": "Sale",
   "See all": "See all",
   "Ordering Window Closed": "Ordering Window Closed",
   "Product Information": "Product Information",
@@ -183,6 +184,8 @@
   "Payment Secure": "Payment Secure",
   "Safe and secure payment options": "Safe and secure payment options",
   "off": "off",
+  "{{percent}}% off": "{{percent}}% off",
+  "{{percent}}% OFF": "{{percent}}% OFF",
   "Great deal on Organic food": "Great deal on Organic food",
   "Enjoy off on fresh, organic groceries – clean, healthy, and chemical-free, straight from trusted farms": "Enjoy off on fresh, organic groceries – clean, healthy, and chemical-free, straight from trusted farms",
   "Commitment to Quality": "Commitment to Quality",

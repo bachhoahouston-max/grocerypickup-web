@@ -350,6 +350,7 @@ function MobileProductDetail({
   product,
   mediaItems,
   priceSlots,
+  alwaysShowSlots,
   priceIndex,
   selectedPrice,
   onSelectSlot,
@@ -381,7 +382,7 @@ function MobileProductDetail({
   };
 
   const sortedSlots =
-    priceSlots?.length > 1 && priceSlots[0]?.unit
+    priceSlots?.length > (alwaysShowSlots ? 0 : 1) && priceSlots[0]?.unit
       ? priceSlots
         .map((slot, originalIndex) => ({ slot, originalIndex }))
         .sort((a, b) =>
@@ -412,7 +413,7 @@ function MobileProductDetail({
         />
       </div>
 
-      {!isVendorClosed && (
+      {!isVendorClosed && selectedPrice?.our_price !== undefined && (
         <div className="flex items-center gap-3 mt-3">
           <span className="text-[26px] font-bold text-[#FF0000]">
             {constant.currency} {selectedPrice?.our_price}
@@ -424,7 +425,7 @@ function MobileProductDetail({
               </span>
               {discount && (
                 <span className="text-sm font-medium text-[#1A8F02] bg-[#1A8F02]/[0.12] px-3 py-1 rounded-full">
-                  {discount}% {t("off")}
+                  {t("{{percent}}% off", { percent: discount })}
                 </span>
               )}
             </>
@@ -474,9 +475,15 @@ function MobileProductDetail({
               className={`relative shrink-0 w-[150px] text-left rounded-[7px] border px-2 py-1.5 ${priceIndex === originalIndex ? "bg-white border-[#01B763]" : "border-[#DEDEDE]"}`}
             >
               {slot?.other_price && (
-                <span className="absolute -top-1 -right-1.5 h-[45px] w-[45px] bg-[url('/star-badge.png')] bg-contain bg-center bg-no-repeat flex flex-col items-center justify-center text-white text-xs leading-[13px] font-extrabold">
-                  <span>{discountOf(slot)}%</span>
-                  <span>{t("off")}</span>
+                <span className={`absolute -top-1 -right-1.5 h-[45px] w-[45px] bg-[url('/star-badge.png')] bg-contain bg-center bg-no-repeat flex ${lang === "en" ? "flex-col" : "flex-col-reverse"} items-center justify-center text-white text-xs leading-[13px] font-extrabold`}>
+                  {slot.isFlashSale ? (
+                    <span>{t("Sale")}</span>
+                  ) : (
+                    <>
+                      <span>{discountOf(slot)}%</span>
+                      <span>{t("off")}</span>
+                    </>
+                  )}
                 </span>
               )}
               <span className="block my-1 text-sm text-black">

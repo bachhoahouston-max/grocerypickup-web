@@ -190,7 +190,7 @@ const SignUp = (props) => {
             </p>
             <div className=" w-full h-[120px] justify-center items-center relative mb-4">
               <Image
-                src="/ladies.png"
+                src="/ladies-welcome.png"
                 alt="Sign In"
                 fill
                 className="object-contain" // ensures image covers the parent
@@ -361,7 +361,7 @@ const SignUp = (props) => {
               </p>
               <div className="hidden md:flex w-full h-[320px] justify-center items-center relative">
                 <Image
-                  src="/ladies.png"
+                  src="/ladies-welcome.png"
                   alt="Sign In"
                   fill
                   className="object-contain" // ensures image covers the parent
