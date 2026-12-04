@@ -12,6 +12,7 @@ import {
 } from "../_app";
 import { Api, ConstantsUrl, APP_PLATFORM, APP_VERSION } from "@/services/service";
 import { getProductReferralCode } from "@/services/affiliateReferral";
+import { getProductDetailMedia } from "@/services/productDetailMedia";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { produce } from "immer";
@@ -23,6 +24,7 @@ import constant from "@/services/constant";
 import "react-medium-image-zoom/dist/styles.css";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ProductReviews from "@/components/reviews";
+import MobileProductDetail from "@/components/MobileProductDetail";
 import Head from "next/head";
 import Image from "next/image";
 import ImageViewer from 'react-simple-image-viewer';
@@ -37,8 +39,6 @@ function ProductDetails(props) {
 
   const [productsId, setProductsId] = useState({});
   const [selectedColor, setSelectedColor] = useState(null);
-  const [selectedImageList, setSelectedImageList] = useState([]);
-  const [selectedVideoList, setSelectedVideoList] = useState([]);
   const [selectedImage, setSelectedImage] = useState("");
   const [productReviews, setProductReviews] = useState([]);
   const [productList, setProductList] = useState([]);
@@ -58,11 +58,7 @@ function ProductDetails(props) {
   const carouselRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // image selection mode
-  const mediaItems = [
-    ...(selectedImageList || []).map((src) => ({ type: "image", src })),
-    ...(selectedVideoList || []).map((src) => ({ type: "video", src })),
-  ];
+  const mediaItems = getProductDetailMedia(productsId);
 
   const handleThumbnailClick = (i) => {
     setActiveSlide(i);
@@ -86,8 +82,6 @@ function ProductDetails(props) {
     if (!props?.product) return;
     setProductsId(props.product);
     setSelectedColor(props.product.varients?.[0] || null);
-    setSelectedImageList(props.product.varients?.[0]?.image || []);
-    setSelectedVideoList(props.product.varients?.[0]?.video || []);
     setSelectedImage("");
     setActiveSlide(0);
 
@@ -448,9 +442,42 @@ function ProductDetails(props) {
           href={`https://www.bachhoahouston.com/product-details/${productsId?.slug}`}
         />
       </Head>
-      <div className="bg-white z-0">
-        <div className="bg-white w-full max-w-7xl mx-auto md:pt-10 pt-14 md:pb-10 pb-5 md:px-0 px-3">
-          <section className="bg-transparent w-full ">
+      <div className="md:bg-white bg-[var(--web-background)] z-0">
+        <div className="md:bg-white w-full max-w-7xl mx-auto md:pt-10 pt-14 md:pb-10 pb-5 md:px-0">
+          {/* Mobile: same layout as the app's product detail screen */}
+          <div className="md:hidden">
+            {productsId?._id && (
+              <MobileProductDetail
+                key={productsId._id}
+                product={productsId}
+                mediaItems={mediaItems}
+                priceSlots={priceSlot}
+                priceIndex={priceIndex}
+                selectedPrice={selectedPrice}
+                onSelectSlot={(slot, i) => {
+                  setSelectedPrice(slot);
+                  setPriceIndex(i);
+                }}
+                isVendorClosed={isVendorClosed}
+                isInCart={isInCart}
+                availableQty={availableQty}
+                onAdd={handleAddToCart}
+                onIncrease={handleIncreaseQty}
+                onDecrease={handleDecreaseQty}
+                onToggleFavourite={addremovefavourite}
+                relatedProducts={productList}
+                reviews={productReviews}
+                seeAllUrl={
+                  categoriesVisible && productsId.category?.slug && productsId.category.isVisible !== false
+                    ? `/categories/${productsId.category.slug}`
+                    : null
+                }
+                loader={props.loader}
+                toaster={props.toaster}
+              />
+            )}
+          </div>
+          <section className="hidden md:block bg-transparent w-full ">
             <div className="flex flex-wrap items-center text-gray-500 text-xs md:text-sm mt-2 mb-2 gap-1 md:ps-4">
               <p className="font-medium cursor-pointer" onClick={() => router.push('/')}>{t("Home")}</p>
               <SlArrowRight className="text-gray-400 w-3 h-3 md:w-4 md:h-4 cursor-pointer" onClick={() => router.push('/')} />
@@ -524,6 +551,7 @@ function ProductDetails(props) {
                     {/* Main swipeable carousel */}
                     <div className="flex-1 min-w-0">
                       <Carousel
+                        key={productsId._id}
                         ref={carouselRef}
                         className="h-full w-full max-h-[650px]"
                         responsive={responsive}
@@ -716,8 +744,11 @@ function ProductDetails(props) {
                                       src="/star.png"
                                     />
                                     <p className="text-white text-center text-[9px] font-medium absolute -top-[2px] right-[2px]">
-                                      {percentageDifference?.toFixed(2)}%<br />
-                                      {t("off")}
+                                      {lang === "en" ? (
+                                        <>{percentageDifference?.toFixed(2)}%<br />{t("off")}</>
+                                      ) : (
+                                        <>{t("off")}<br />{percentageDifference?.toFixed(2)}%</>
+                                      )}
                                     </p>
                                   </>
                                 )}

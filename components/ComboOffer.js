@@ -258,7 +258,7 @@ const OfferModal = ({ offer, onClose, onAddToCart, inCart }) => {
             <div className="flex justify-between text-sm">
               <span className="text-gray-500">Your savings</span>
               <span className="text-green-700 font-bold">
-                -${savings.toFixed(2)} ({savingsPct}% OFF)
+                -${savings.toFixed(2)} ({t("{{percent}}% OFF", { percent: savingsPct })})
               </span>
             </div>
             <div className="border-t border-orange-200 pt-2 flex justify-between items-center">
