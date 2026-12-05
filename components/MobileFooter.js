@@ -87,7 +87,7 @@ function TabItem({ item, isActive, onClick }) {
   const color = isActive ? "text-custom-green" : "text-black";
   return (
     <div
-      className={`flex flex-col justify-center items-center mx-1.5 py-1.5 rounded-xl cursor-pointer ${isActive ? "bg-[#E8F3E8]" : ""}`}
+      className={`flex flex-col justify-center items-center mx-1.5 py-1.5 rounded-xl cursor-pointer ${isActive ? "bg-[#BFE3C0]" : ""}`}
       onClick={onClick}
     >
       <div className="relative">
