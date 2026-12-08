@@ -22,6 +22,7 @@ function MobileFooter() {
     {
       label: t("Rewards"),
       icon: Gift,
+      iconClass: "text-red-600",
       path: "/rewards",
     },
     {
@@ -53,12 +54,12 @@ function MobileFooter() {
             </span>
           )}
         </button>
-        <p className={`text-[11px] mt-1.5 ${isCartActive ? "text-custom-green font-medium" : "text-black"}`}>
+        <p className={`text-[11px] mt-0 ${isCartActive ? "text-custom-green font-medium" : "text-black"}`}>
           {t("Cart")}
         </p>
       </div>
 
-      <div className="bg-white w-full grid grid-cols-5 rounded-t-[24px] pt-3 pb-2 shadow-[0_-5px_18px_rgba(0,0,0,0.17)]">
+      <div className="bg-white w-full grid grid-cols-5 rounded-t-[24px] pt-2 pb-1.5 shadow-[0_-5px_18px_rgba(0,0,0,0.17)]">
         {sideMenuItems.slice(0, 2).map((item, idx) => (
           <TabItem
             key={idx}
@@ -87,18 +88,18 @@ function TabItem({ item, isActive, onClick }) {
   const color = isActive ? "text-custom-green" : "text-black";
   return (
     <div
-      className={`flex flex-col justify-center items-center mx-1.5 py-1.5 rounded-xl cursor-pointer ${isActive ? "bg-[#BFE3C0]" : ""}`}
+      className={`flex flex-col justify-center items-center mx-1.5 py-1 rounded-xl cursor-pointer ${isActive ? "bg-[#BFE3C0]" : ""}`}
       onClick={onClick}
     >
       <div className="relative">
-        <item.icon className={`w-5 h-5 ${color}`} strokeWidth={2} />
+        <item.icon className={`w-5 h-5 ${item.iconClass || color}`} strokeWidth={2} />
         {item.count > 0 && (
           <span className="absolute -top-1.5 -right-2 bg-[#F28020] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
             {item.count}
           </span>
         )}
       </div>
-      <p className={`text-[11px] mt-1 ${isActive ? "font-medium" : ""} ${color}`}>{item.label}</p>
+      <p className={`text-[11px] mt-0.5 ${isActive ? "font-medium" : ""} ${color}`}>{item.label}</p>
     </div>
   );
 }

@@ -189,7 +189,7 @@ function PollCard({ poll, onVoted, toaster }) {
 
         <div className="flex items-start gap-2.5">
           <div className="min-w-0 flex-1">
-            <h1 className="text-[20px] font-bold leading-[23px] text-[#1f5e22]">{question}</h1>
+            <h1 className="text-[20px] font-bold leading-[23px] text-[#174a1a]">{question}</h1>
             <p className="mt-1 whitespace-pre-line text-[13px] font-normal leading-[17px] text-gray-600">{description}</p>
           </div>
           <img src={poll.image} alt="" className="h-[110px] w-[110px] flex-shrink-0 rounded-xl object-cover" />
@@ -207,7 +207,7 @@ function PollCard({ poll, onVoted, toaster }) {
                 aria-checked={active}
                 disabled={!isLive || submitting}
                 onClick={() => setSelected(String(option._id))}
-                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[10px] border px-2 py-1 text-[16px] font-semibold leading-5 text-gray-900 transition ${active
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[10px] border px-2 py-1 text-[16px] font-semibold leading-5 text-gray-900 shadow-[0_3px_8px_rgba(0,0,0,0.14),0_1px_2px_rgba(0,0,0,0.1)] transition ${active
                   ? "border-[#2E7D32] bg-[#e8f6e6]"
                   : "border-gray-300 bg-white hover:border-[#9fd09f]"
                   } disabled:cursor-default ${!isLive && !active ? "opacity-70" : ""}`}

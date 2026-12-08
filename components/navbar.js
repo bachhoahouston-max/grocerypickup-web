@@ -747,7 +747,7 @@ const Navbar = (props) => {
     <>
       <header className="md:shadow-none shadow-md bg-white w-full sticky top-0 z-100">
         <div className="w-full md:px-10 mx-auto flex items-center md:justify-between justify-center md:gap-0 gap-2 md:ps-0 ps-1 py-2">
-          <div className="relative md:w-40 md:ml-10 w-32 h-14  flex items-center ">
+          <div className="relative md:w-40 md:ml-10 w-[108px] h-12 md:h-14 flex-shrink-0 flex items-center ">
             <Image
               src="/Logo2.png"
               alt="bachhoustan logo"
@@ -895,15 +895,15 @@ const Navbar = (props) => {
               )}
             </div>
           </div>
-          <div className="md:hidden flex items-center  bg-gray-50 rounded-full px-4 py-2 border-2 relative">
-            <Search size={17} className="text-gray-400" />
-            <form onSubmit={handleSearchSubmit} className="flex-1" action="javascript:void(0)">
+          <div className="md:hidden flex min-w-0 flex-1 items-center bg-gray-50 rounded-full px-3 py-2 border-2 relative">
+            <Search size={16} className="flex-shrink-0 text-gray-400" />
+            <form onSubmit={handleSearchSubmit} className="min-w-0 flex-1" action="javascript:void(0)">
               <input
                 type="text"
                 value={searchData}
                 onChange={(e) => setSearchData(e.target.value)}
-                placeholder={t("Search")}
-                className="w-full bg-transparent text-black text-sm px-2 outline-none placeholder:text-gray-400"
+                placeholder={t("Quick Search")}
+                className="w-full min-w-0 bg-transparent text-black text-sm px-1.5 outline-none placeholder:text-[12px] placeholder:text-gray-400"
               />
             </form>
             {searchData && (
@@ -927,17 +927,19 @@ const Navbar = (props) => {
               <option value="en">EN</option>
             </select>
 
-            <div
-              className="relative cursor-pointer flex items-center justify-center"
+            <button
+              type="button"
+              aria-label={t("Cart")}
+              className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full active:bg-gray-100"
               onClick={() => router.push("/Cart")}
             >
-              <ShoppingCart className="text-custom-green" size={24} />
+              <ShoppingCart className="text-custom-green" size={28} />
               {cartlenth > 0 && (
-                <span className="absolute -top-2 -right-2 bg-custom-green text-white text-[10px] font-semibold rounded-full w-4 h-4 flex items-center justify-center">
+                <span className="absolute top-0 right-0 bg-custom-green text-white text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">
                   {cartlenth}
                 </span>
               )}
-            </div>
+            </button>
           </div>
 
 

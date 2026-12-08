@@ -16,6 +16,7 @@ const TILES = {
     curve: "#D3EBD5",
     icon: "#2E8B37",
     divider: "#B9DCBC",
+    border: "#8FC795",
     heading: "#0F4A17",
     body: "#2E7D32",
   },
@@ -28,6 +29,7 @@ const TILES = {
     curve: "#FADDBF",
     icon: "#F7931E",
     divider: "#F3CFA6",
+    border: "#EDB47A",
     heading: "#5A250B",
     body: "#7A3A12",
   },
@@ -39,8 +41,8 @@ function ModuleTile({ tile }) {
   return (
     <Link
       href={tile.href}
-      className="relative flex min-w-0 items-center gap-1.5 overflow-hidden rounded-xl px-2 py-1 shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-md sm:gap-2.5 sm:px-3 sm:py-1.5 md:rounded-2xl md:px-4 md:py-2"
-      style={{ backgroundColor: tile.background }}
+      className="relative flex min-w-0 items-center gap-1.5 overflow-hidden rounded-xl px-2 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.2),0_2px_4px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_6px_16px_rgba(0,0,0,0.26)] sm:gap-2.5 sm:px-3 sm:py-1.5 md:rounded-2xl md:px-4 md:py-2"
+      style={{ backgroundColor: tile.background, border: `1px solid ${tile.border}` }}
     >
       {/* Curved shape in the bottom-right corner */}
       <svg
