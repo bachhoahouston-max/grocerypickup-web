@@ -17,7 +17,7 @@ import { Loader2 } from "lucide-react";
 import NewArrival from "@/components/NewArrival";
 import { usePathname } from "next/navigation";
 import ComboOfferCards from "@/components/ComboOffer";
-import ExploreHoustonBanner from "@/components/ExploreHoustonBanner";
+import CommunityModules from "@/components/CommunityModules";
 import { useCategoryVisibility } from "@/components/CategoryVisibility";
 
 export default function Home(props) {
@@ -75,7 +75,7 @@ export default function Home(props) {
               </Suspense>
             </div>
           )}
-          <ExploreHoustonBanner />
+          <CommunityModules />
           <div className="">
             <Suspense fallback={<div>Loading.....</div>}>
               <ComboOfferCards loader={props.loader} toaster={props.toaster} />
