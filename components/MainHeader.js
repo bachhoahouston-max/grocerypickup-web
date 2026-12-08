@@ -106,6 +106,7 @@ function MainHeader() {
           autoPlay
           autoPlaySpeed={5000}
           showDots
+          containerClass="!pt-0 md:!pt-[10px]"
         >
           {carouselData.map((item, idx) =>
             isMobile ? (
