@@ -654,7 +654,7 @@ function Myhistory(props) {
 
   return (
     <div className="bg-[var(--theme-var)] md:bg-[var(--theme-dek)]">
-      <div className="mx-auto max-w-7xl py-4 min-h-screen mt-10 md:mt-0">
+      <div className="mx-auto max-w-7xl py-4 min-h-screen mt-0">
         <div className="flex flex-col justify-center items-center">
           <h1 className="text-center text-[35px] md:text-[45px] font-semibold text-black mb-2">
             {t("My")}

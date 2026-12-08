@@ -681,5 +681,7 @@
   "This poll is not available.": "Cuộc bình chọn này hiện không khả dụng.",
   "There are no community polls right now. Please check back soon.": "Hiện chưa có cuộc bình chọn nào. Vui lòng quay lại sau.",
   "Other Polls": "Các cuộc bình chọn khác",
-  "Show Less": "Thu gọn"
+  "Show Less": "Thu gọn",
+  "Bách Hoá Houston wants to hear your opinion.": "Bách Hoá Houston muốn lắng nghe ý kiến của bạn.",
+  "Final results, sealed when the poll closed. Verification code: {{code}}": "Kết quả cuối cùng, đã được niêm phong khi cuộc bình chọn kết thúc. Mã xác minh: {{code}}"
 }

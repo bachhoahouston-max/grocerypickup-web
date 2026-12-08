@@ -2,7 +2,7 @@ import Footer from "./Footer.js";
 import HeaderFirst from "./HeaderFirst.js";
 import Navbar from "./navbar.js";
 import MobileFooter from "./MobileFooter.js";
-import { useEffect, useState, useContext, Suspense } from "react";
+import { useEffect, useRef, useState, useContext, Suspense } from "react";
 import { useRouter } from "next/router.js";
 import { userContext } from "@/pages/_app.js";
 import AnnouncementBar from "./announcementBar.js";
@@ -16,6 +16,25 @@ const Layout = ({ children, loader, toaster }) => {
   const router = useRouter();
   const [opens, setOpens] = useState(true);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
+  const headerRef = useRef(null);
+  // On mobile the fixed header (announcement bar + navbar) is taller than a fixed
+  // padding allows, so measure it and push the page content below it.
+  const [mobileHeaderHeight, setMobileHeaderHeight] = useState(0);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === "undefined") return undefined;
+    const media = window.matchMedia("(max-width: 767px)");
+    const measure = () => setMobileHeaderHeight(media.matches ? Math.ceil(header.offsetHeight) : 0);
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    media.addEventListener("change", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", measure);
+    };
+  }, []);
 
   useEffect(() => {
     // const handleRouteStart = () => loader(true);
@@ -46,7 +65,7 @@ const Layout = ({ children, loader, toaster }) => {
     <CategoryVisibilityProvider>
 
       <div className="flex-1 flex-col bg-[var(--web-background)] relative">
-        <div className="fixed w-full top-0 z-50 bg-white transition-all duration-300">
+        <div ref={headerRef} className="fixed w-full top-0 z-50 bg-white transition-all duration-300">
 
           <div
             className={`transition-all duration-500 ease-in-out transform ${showAnnouncement ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full"
@@ -84,7 +103,11 @@ const Layout = ({ children, loader, toaster }) => {
 
         </div>
 
-        <div id="layout-scroll" className="pt-[88px] md:pt-[170px] max-w-screen overflow-x-hidden z-0 bg-[var(--web-background)]">
+        <div
+          id="layout-scroll"
+          className="pt-[120px] md:pt-[170px] max-w-screen overflow-x-hidden z-0 bg-[var(--web-background)]"
+          style={mobileHeaderHeight > 0 ? { paddingTop: mobileHeaderHeight } : undefined}
+        >
           {/* <ScrollToTop /> */}
           <main className="flex-1">{children}</main>
         </div>

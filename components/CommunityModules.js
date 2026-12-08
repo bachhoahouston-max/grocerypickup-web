@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Megaphone, Store } from "lucide-react";
-import ExploreHoustonBanner, { EXPLORE_HOUSTON_URL } from "@/components/ExploreHoustonBanner";
+import { Megaphone, Store } from "lucide-react";
+import { EXPLORE_HOUSTON_URL } from "@/components/ExploreHoustonBanner";
 import { isStoreModuleVisible } from "@/services/storeModule";
 import { HOUSTONS_VOICE_URL, isHoustonsVoiceVisible } from "@/services/houstonsVoice";
 
@@ -12,22 +12,24 @@ const TILES = {
     Icon: Store,
     title: "Explore Houston",
     subtitle: "Discover local businesses",
-    box: "border-[#cfe8cf] bg-[#e8f6e6]",
-    icon: "text-[#2E7D32]",
-    divider: "bg-[#bcdcbc]",
-    heading: "text-[#1f5e22]",
-    body: "text-[#2E7D32]",
+    background: "#E9F5EA",
+    curve: "#D3EBD5",
+    icon: "#2E8B37",
+    divider: "#B9DCBC",
+    heading: "#0F4A17",
+    body: "#2E7D32",
   },
   voice: {
     href: HOUSTONS_VOICE_URL,
     Icon: Megaphone,
     title: "Houston's Voice",
     subtitle: "Community polls & feedback",
-    box: "border-[#fadcc0] bg-[#fff1e4]",
-    icon: "text-[#F97316]",
-    divider: "bg-[#f6d2b0]",
-    heading: "text-[#6b2e0e]",
-    body: "text-[#8a4a1f]",
+    background: "#FDEFE2",
+    curve: "#FADDBF",
+    icon: "#F7931E",
+    divider: "#F3CFA6",
+    heading: "#5A250B",
+    body: "#7A3A12",
   },
 };
 
@@ -37,24 +39,44 @@ function ModuleTile({ tile }) {
   return (
     <Link
       href={tile.href}
-      className={`group relative flex min-w-0 items-center gap-2.5 overflow-hidden rounded-2xl border px-3 py-2.5 shadow-sm transition-shadow hover:shadow-md md:gap-4 md:px-5 md:py-4 ${tile.box}`}
+      className="relative flex min-w-0 items-center gap-1.5 overflow-hidden rounded-xl px-2 py-1 shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-md sm:gap-2.5 sm:px-3 sm:py-1.5 md:rounded-2xl md:px-4 md:py-2"
+      style={{ backgroundColor: tile.background }}
     >
-      <Icon className={`h-7 w-7 flex-shrink-0 md:h-11 md:w-11 ${tile.icon}`} strokeWidth={2} aria-hidden="true" />
-      <span className={`h-8 w-px flex-shrink-0 md:h-12 ${tile.divider}`} />
-      <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[14px] font-bold leading-tight md:text-[22px] ${tile.heading}`}>{t(tile.title)}</span>
-        <span className={`block truncate text-[11px] leading-snug md:text-[15px] ${tile.body}`}>{t(tile.subtitle)}</span>
-      </span>
-      <ChevronRight
-        className={`h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5 md:h-6 md:w-6 ${tile.icon}`}
+      {/* Curved shape in the bottom-right corner */}
+      <svg
+        className="pointer-events-none absolute bottom-0 right-0 h-full w-1/5"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 100 C 35 45, 65 25, 100 22 V100 Z" fill={tile.curve} />
+      </svg>
+      <Icon
+        className="relative h-5 w-5 flex-shrink-0 sm:h-6 sm:w-6 md:h-8 md:w-8"
+        style={{ color: tile.icon }}
+        strokeWidth={2}
         aria-hidden="true"
       />
+      <span className="relative h-6 w-[1.5px] flex-shrink-0 rounded-full sm:h-7 md:h-9" style={{ backgroundColor: tile.divider }} />
+      <span className="relative min-w-0 flex-1">
+        <span
+          className="block text-[clamp(11px,3.3vw,13px)] font-bold leading-tight sm:text-[15px] md:text-[18px]"
+          style={{ color: tile.heading }}
+        >
+          {t(tile.title)}
+        </span>
+        <span
+          className="block text-[clamp(8.5px,2.5vw,10px)] leading-tight sm:text-[12px] md:text-[13px]"
+          style={{ color: tile.body }}
+        >
+          {t(tile.subtitle)}
+        </span>
+      </span>
     </Link>
   );
 }
 
-// Explore Houston and Houston's Voice entry points on the home page.
-// With both modules on they sit side by side; Explore Houston alone keeps its full banner.
+// Explore Houston and Houston's Voice entry points on the home page, side by side
 export default function CommunityModules() {
   const [visible, setVisible] = useState({ explore: false, voice: false });
 
@@ -71,13 +93,11 @@ export default function CommunityModules() {
     };
   }, []);
 
-  if (visible.explore && !visible.voice) return <ExploreHoustonBanner />;
-
   const tiles = [visible.explore && TILES.explore, visible.voice && TILES.voice].filter(Boolean);
   if (!tiles.length) return null;
 
   return (
-    <div className={`-mx-2 my-3 grid gap-2.5 md:-mx-4 md:my-6 md:gap-4 ${tiles.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+    <div className={`-mx-1 mt-2.5 grid gap-2 md:mt-4 md:gap-3 ${tiles.length > 1 ? "grid-cols-2" : "grid-cols-1 md:max-w-[50%]"}`}>
       {tiles.map((tile) => (
         <ModuleTile key={tile.href} tile={tile} />
       ))}

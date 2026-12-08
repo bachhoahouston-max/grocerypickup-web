@@ -255,12 +255,12 @@ export default function StoreDetails({ loader, toaster }) {
           content={getText("shortDescription", "shortDescription_v") || title}
         />
       </Head>
-      <main className="min-h-screen bg-[var(--theme-var)] px-4 py-8 md:px-10 md:py-12">
+      <main className="min-h-screen bg-[var(--theme-var)] px-4 pb-8 pt-3 md:px-10 md:py-12">
         <div className="mx-auto max-w-5xl">
           <button
             type="button"
             onClick={() => router.back()}
-            className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[#206B3A] hover:underline"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[#206B3A] hover:underline md:mb-6"
           >
             <ArrowLeft size={18} />
             {t("Back to stores")}
