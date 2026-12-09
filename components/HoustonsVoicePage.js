@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Eye,
   Lock,
   MessageCircleMore,
   Share2,
@@ -115,6 +116,26 @@ function PollCard({ poll, onVoted, toaster }) {
     setSelected(poll.myVote?.option || "");
     setFeedback(poll.myVote?.feedback || "");
   }, [poll._id, poll.myVote?.option, poll.myVote?.feedback]);
+
+  // Total page views. A view is counted once per browser session, so refreshing does not add to it.
+  const [views, setViews] = useState(poll.views || 0);
+  useEffect(() => {
+    setViews(poll.views || 0);
+    if (poll.status !== "live") return;
+    const key = `hv-viewed-${poll._id}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // storage unavailable: count this visit once for this page load
+    }
+    Api("post", `houstonsVoice/polls/${poll._id}/view`, {}, router)
+      .then((res) => {
+        if (res?.status && typeof res.data?.views === "number") setViews(res.data.views);
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [poll._id]);
 
   const isLive = poll.status === "live";
   const question = localized(poll, "question", isVietnamese);
@@ -263,7 +284,13 @@ function PollCard({ poll, onVoted, toaster }) {
             <BarChart3 className="h-7 w-7 text-[#2E7D32]" strokeWidth={3} />
             <div>
               <h2 className="text-[18px] font-bold leading-[22px] text-gray-900">{t("Poll Results")}</h2>
-              <p className="text-[13px] font-normal leading-4 text-gray-500">{t("{{total}} total votes", { total: poll.totalVotes.toLocaleString() })}</p>
+              <p className="flex flex-wrap items-center gap-x-3 text-[13px] font-normal leading-4 text-gray-500">
+                <span>{t("{{total}} total votes", { total: poll.totalVotes.toLocaleString() })}</span>
+                <span className="flex items-center gap-1">
+                  <Eye className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  {t("{{total}} total views", { total: views.toLocaleString() })}
+                </span>
+              </p>
             </div>
           </div>
           <div className="space-y-2">
