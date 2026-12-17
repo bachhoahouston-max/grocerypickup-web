@@ -116,8 +116,22 @@ function App({ Component, pageProps }) {
     if (latestCartJson.current === json) writeLocal(CART_DIRTY_KEY, null);
   };
 
+  // A temporary password only lets the customer choose their own
+  useEffect(() => {
+    if (user?.mustChangePassword && router.pathname !== "/setNewPassword") {
+      router.replace("/setNewPassword");
+    }
+  }, [user?.mustChangePassword, router.pathname]);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    // The cart API refuses a temporary sign-in. Syncing waits for the new
+    // password, so the local cart can't overwrite the saved one meanwhile.
+    if (user?.mustChangePassword) {
+      cartHydrated.current = false;
+      return;
+    }
 
     const userId = user?._id;
     if (!userId || !user?.token) {
@@ -190,7 +204,7 @@ function App({ Component, pageProps }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?._id, user?.token]);
+  }, [user?._id, user?.token, user?.mustChangePassword]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
