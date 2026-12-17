@@ -688,5 +688,14 @@
   "Other Polls": "Other Polls",
   "Show Less": "Show Less",
   "Bách Hoá Houston wants to hear your opinion.": "Bách Hoá Houston wants to hear your opinion.",
-  "Final results, sealed when the poll closed. Verification code: {{code}}": "Final results, sealed when the poll closed. Verification code: {{code}}"
+  "Final results, sealed when the poll closed. Verification code: {{code}}": "Final results, sealed when the poll closed. Verification code: {{code}}",
+  "Set a new password": "Set a new password",
+  "You signed in with a temporary password. Create your own to continue.": "You signed in with a temporary password. Create your own to continue.",
+  "New password": "New password",
+  "Confirm password": "Confirm password",
+  "Show password": "Show password",
+  "Save password": "Save password",
+  "Password must be at least 8 characters": "Password must be at least 8 characters",
+  "Passwords do not match": "Passwords do not match",
+  "Your password has been changed": "Your password has been changed"
 }

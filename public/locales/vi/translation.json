@@ -685,5 +685,14 @@
   "Other Polls": "Các cuộc bình chọn khác",
   "Show Less": "Thu gọn",
   "Bách Hoá Houston wants to hear your opinion.": "Bách Hoá Houston muốn lắng nghe ý kiến của bạn.",
-  "Final results, sealed when the poll closed. Verification code: {{code}}": "Kết quả cuối cùng, đã được niêm phong khi cuộc bình chọn kết thúc. Mã xác minh: {{code}}"
+  "Final results, sealed when the poll closed. Verification code: {{code}}": "Kết quả cuối cùng, đã được niêm phong khi cuộc bình chọn kết thúc. Mã xác minh: {{code}}",
+  "Set a new password": "Đặt mật khẩu mới",
+  "You signed in with a temporary password. Create your own to continue.": "Bạn đã đăng nhập bằng mật khẩu tạm thời. Hãy tạo mật khẩu của riêng bạn để tiếp tục.",
+  "New password": "Mật khẩu mới",
+  "Confirm password": "Xác nhận mật khẩu",
+  "Show password": "Hiện mật khẩu",
+  "Save password": "Lưu mật khẩu",
+  "Password must be at least 8 characters": "Mật khẩu phải có ít nhất 8 ký tự",
+  "Passwords do not match": "Mật khẩu không khớp",
+  "Your password has been changed": "Mật khẩu của bạn đã được thay đổi"
 }

@@ -91,7 +91,12 @@ function Api(method, url, data, router, params) {
             ) {
               localStorage.removeItem("token");
               localStorage.removeItem("userDetail");
-              router?.push("/signIn");
+              // A full load also drops the signed-in user held in memory
+              if (message.includes("password was reset")) {
+                window.location.assign("/signIn");
+              } else {
+                router?.push("/signIn");
+              }
             }
           }
 

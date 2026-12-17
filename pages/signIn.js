@@ -47,7 +47,7 @@ const SignIn = (props) => {
           }
 
           // Proceed with login
-          router.push(redirectTo);
+          router.push(userData.mustChangePassword ? "/setNewPassword" : redirectTo);
           localStorage.setItem("userDetail", JSON.stringify(userData));
           localStorage.setItem("token", userData.token);
           setUser(userData);
@@ -73,7 +73,7 @@ const SignIn = (props) => {
 
   useEffect(() => {
     if (user?._id) {
-      router.push(redirectTo);
+      router.push(user.mustChangePassword ? "/setNewPassword" : redirectTo);
     }
   }, [user, router]);
 
