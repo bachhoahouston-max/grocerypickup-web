@@ -21,6 +21,7 @@ import { FaHeart } from "react-icons/fa6";
 import { SlArrowRight } from "react-icons/sl";
 import { useTranslation } from "react-i18next";
 import constant from "@/services/constant";
+import { hasOriginalPrice } from "@/services/price";
 import "react-medium-image-zoom/dist/styles.css";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ProductReviews from "@/components/reviews";
@@ -735,7 +736,7 @@ function ProductDetails(props) {
                                   }
                             `}
                               >
-                                {data?.other_price && (
+                                {hasOriginalPrice(data) && (
                                   <>
                                     <Image
                                       width={60}
@@ -760,7 +761,7 @@ function ProductDetails(props) {
                                   {data?.our_price}
                                 </p>
                                 <p className="text-custom-black font-semibold text-sm pt-2">
-                                  {data?.other_price && (
+                                  {hasOriginalPrice(data) && (
                                     <span className="text-black font-normal line-through">
                                       {constant.currency}
                                       {data?.other_price}

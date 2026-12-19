@@ -260,6 +260,7 @@ import Swal from "sweetalert2";
 import { useContext, useEffect, useState } from "react";
 import { cartContext, languageContext, userContext } from "@/pages/_app";
 import constant from "@/services/constant";
+import { hasOriginalPrice } from "@/services/price";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { Api } from "@/services/service";
@@ -394,7 +395,7 @@ const RewardCartRow = ({ item, i, lang, pickupOption, pickupConfig, decreaseQty,
               <span className="text-xs md:text-sm">
                 {item?.price_slot?.value ?? 1} {item?.price_slot?.unit ?? "unit"}
               </span>
-              {item?.price_slot?.other_price && (
+              {Number(item?.price_slot?.other_price) > 0 && (
                 <span className="line-through text-xs text-gray-400">
                   {constant.currency}
                   {item.price_slot.other_price}
@@ -466,8 +467,7 @@ const NormalCartRow = ({
                 {item.previousPrice}
               </span>
             ) : (
-              item?.price_slot?.other_price &&
-              Number(item.price_slot.other_price) !== Number(item?.price) && (
+              hasOriginalPrice(item?.price_slot, item?.price) && (
                 <span className="line-through text-xs text-gray-400">
                   {constant.currency}
                   {item?.price_slot?.other_price}

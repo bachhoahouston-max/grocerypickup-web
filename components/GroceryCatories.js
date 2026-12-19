@@ -15,6 +15,7 @@ import { IoRemoveSharp } from "react-icons/io5";
 import { IoAddSharp } from "react-icons/io5";
 import { useTranslation } from "react-i18next";
 import constant from "@/services/constant";
+import { hasOriginalPrice } from "@/services/price";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -322,7 +323,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
                 {Number(item?.price_slot[0]?.our_price || 0).toFixed(2)}
               </p>
             )}
-            {!isVendorClosed && item?.price_slot[0]?.other_price && (
+            {!isVendorClosed && hasOriginalPrice(item?.price_slot?.[0]) && (
               <del className="text-custom-green text-sm font-medium">
                 {constant.currency}{" "}
                 {Number(item?.price_slot[0]?.other_price || 0).toFixed(2)}

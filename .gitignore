@@ -22,7 +22,6 @@ dist/
 # Maven
 target/
 dist/
-.env
 # JetBrains IDE
 .idea/
 
@@ -39,7 +38,6 @@ Thumbs.db
 *.app
 *.exe
 *.war
-.env
 # Large media files
 *.mp4
 *.tiff
@@ -48,3 +46,4 @@ Thumbs.db
 *.mov
 *.wmv
 
+config.bat
