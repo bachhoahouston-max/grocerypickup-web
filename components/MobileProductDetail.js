@@ -10,6 +10,7 @@ import { cartContext, languageContext } from "@/pages/_app";
 import { Api } from "@/services/service";
 import { getProductReferralCode } from "@/services/affiliateReferral";
 import constant from "@/services/constant";
+import { hasOriginalPrice } from "@/services/price";
 
 // Mobile layout of the product page, matching the app's product detail screen.
 
@@ -418,7 +419,7 @@ function MobileProductDetail({
           <span className="text-[26px] font-bold text-[#FF0000]">
             {constant.currency} {selectedPrice?.our_price}
           </span>
-          {selectedPrice?.other_price ? (
+          {hasOriginalPrice(selectedPrice) ? (
             <>
               <span className="text-[15px] text-black line-through">
                 {constant.currency} {selectedPrice.other_price}
@@ -474,7 +475,7 @@ function MobileProductDetail({
               onClick={() => onSelectSlot(slot, originalIndex)}
               className={`relative shrink-0 w-[150px] text-left rounded-[7px] border px-2 py-1.5 ${priceIndex === originalIndex ? "bg-white border-[#01B763]" : "border-[#DEDEDE]"}`}
             >
-              {slot?.other_price && (
+              {hasOriginalPrice(slot) && (
                 <span className={`absolute -top-1 -right-1.5 h-[45px] w-[45px] bg-[url('/star-badge.png')] bg-contain bg-center bg-no-repeat flex ${lang === "en" ? "flex-col" : "flex-col-reverse"} items-center justify-center text-white text-xs leading-[13px] font-extrabold`}>
                   {slot.isFlashSale ? (
                     <span>{t("Sale")}</span>

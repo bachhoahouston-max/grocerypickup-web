@@ -20,6 +20,7 @@ import { FaHeart } from "react-icons/fa6";
 import { SlArrowRight } from "react-icons/sl";
 import { useTranslation } from "react-i18next";
 import constant from "@/services/constant";
+import { hasOriginalPrice } from "@/services/price";
 import "react-medium-image-zoom/dist/styles.css";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ProductReviews from "@/components/reviews";
@@ -737,7 +738,7 @@ function ProductDetails(props) {
           ${priceIndex === 0 ? "bg-[#2E7D321A]" : "bg-white"}
         `}
                         >
-                          {prizeSlot?.other_price && (
+                          {hasOriginalPrice(prizeSlot) && (
                             <>
                               <div className="bg-custom-green p-2 rounded-full absolute -top-4 -right-4">
                                 <p className="text-white text-center text-[9px] font-medium ">
@@ -769,7 +770,7 @@ function ProductDetails(props) {
                           </p>
 
                           <p className="text-custom-black font-semibold text-sm pt-2">
-                            {prizeSlot?.our_price && (
+                            {hasOriginalPrice(prizeSlot) && (
                               <span className="text-black font-normal line-through">
                                 {constant.currency}
                                 {prizeSlot?.other_price}
