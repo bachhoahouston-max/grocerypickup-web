@@ -44,6 +44,15 @@ function App({ Component, pageProps }) {
     const loadWebBackgroundColor = async () => {
       try {
         const res = await Api("get", "getsetting", "", router);
+        const hex = /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+        const btn = res?.setting?.[0]?.buttonColor;
+        const btnIcon = res?.setting?.[0]?.buttonIconColor;
+        if (!cancelled && typeof btn === "string" && hex.test(btn)) {
+          document.documentElement.style.setProperty("--button-color", btn);
+        }
+        if (!cancelled && typeof btnIcon === "string" && hex.test(btnIcon)) {
+          document.documentElement.style.setProperty("--button-icon-color", btnIcon);
+        }
         const color = res?.setting?.[0]?.webBackgroundColor;
         if (!cancelled && typeof color === "string" &&
           /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(color)) {

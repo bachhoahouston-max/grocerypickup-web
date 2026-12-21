@@ -13,7 +13,7 @@ import { favoriteProductContext, userContext } from "./_app";
 import ShopByCategory from "@/components/ShopByCategory";
 import BestSeller from "@/components/BestSellers";
 import { FaTag } from "react-icons/fa";
-import { Loader2 } from "lucide-react";
+import { Loader2, Store, Truck, Package } from "lucide-react";
 import NewArrival from "@/components/NewArrival";
 import { usePathname } from "next/navigation";
 import ComboOfferCards from "@/components/ComboOffer";
@@ -64,10 +64,29 @@ export default function Home(props) {
         <link rel="canonical" href="https://www.bachhoahouston.com/" />
       </Head>
       <div className="bg-[var(--theme-var)] md:bg-[var(--theme-dek)]">
-        <div className="mx-auto px-4 mt-1">
+        <div className="mx-auto px-2 mt-1">
           <Suspense fallback={<div>Loading.....</div>}>
             <MainHeader />
           </Suspense>
+          <div className="-mt-2 mb-0 flex justify-center -mx-2 md:mx-0">
+            <div className="grid grid-cols-3 w-full bg-[#fdfcf8] border-2 border-[#e0d8cc] rounded-2xl overflow-hidden divide-x-2 divide-[#e0d8cc]">
+              {[
+                { label: "Pickup at Store", Icon: Store },
+                { label: "Home Delivery", Icon: Truck },
+                { label: "Ship It", Icon: Package },
+              ].map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center justify-center gap-2 py-3 md:py-4 px-1 text-center"
+                >
+                  <Icon className="w-7 h-7 md:w-9 md:h-9 text-[#464428]" strokeWidth={1.8} />
+                  <p className="text-[12px] md:text-[20px] font-bold text-[#464428]">
+                    {t(label)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
           {categoriesVisible && (
             <div className="mb-2">
               <Suspense fallback={<div>Loading.....</div>}>
