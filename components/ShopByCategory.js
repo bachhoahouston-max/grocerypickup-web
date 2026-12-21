@@ -86,7 +86,7 @@ function ShopByCategory() {
     <div className="bg-transparent mt-4 mb-0  ">
       <div className="hidden md:block md:w-full mx-auto">
         <h1 className="text-xl md:text-[28px] text-[#2E7D32] font-semibold  leading-[36px] tracking-[0]  md:mb-5 mb-2 py-2 hidden md:flex">
-          {/* {t("Shop By Category")} */}
+
           <ShoppingCart className="text-[#2E7D32] h-8 w-8 mr-2" />{" "}
           {t("Browse by Category")}
         </h1>
@@ -159,7 +159,7 @@ function ShopByCategory() {
 
       {/* Mobile Category Row */}
       <div className="md:hidden" style={{ maxWidth: width - 32 }}>
-        <div className="flex items-center justify-between mb-2 px-1">
+        {/* <div className="flex items-center justify-between mb-2 px-1">
           <h2 className="text-lg font-bold text-custom-green">{t("Categories")}</h2>
           <Link
             href="/categories/all?category=all"
@@ -168,7 +168,7 @@ function ShopByCategory() {
             {t("View all")}
             <IoIosArrowForward className="w-4 h-4" />
           </Link>
-        </div>
+        </div> */}
         <div className=" overflow-x-auto scrollbar-hide px-1 w-full">
           <div className="flex gap-1.5 w-full min-w-0">
             {/* Buy it again */}

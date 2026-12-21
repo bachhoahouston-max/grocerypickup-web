@@ -473,6 +473,7 @@
   "Redeem": "Redeem",
   "My Status": "My Status",
   "Upload": "Upload",
+  "Upload Receipt": "Upload Receipt",
   "REWARDS MEMBER": "REWARDS MEMBER",
   "Available Points": "Available Points",
   "pts in your cart": "pts in your cart",
@@ -697,5 +698,8 @@
   "Save password": "Save password",
   "Password must be at least 8 characters": "Password must be at least 8 characters",
   "Passwords do not match": "Passwords do not match",
-  "Your password has been changed": "Your password has been changed"
+  "Your password has been changed": "Your password has been changed",
+  "Pickup at Store": "Pickup at Store",
+  "Home Delivery": "Home Delivery",
+  "Ship It": "Ship It"
 }

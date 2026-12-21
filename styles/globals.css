@@ -105,6 +105,11 @@ body {
   }
 }
 
+.btn-add {
+  background-color: var(--button-color, #2e7d32);
+  color: var(--button-icon-color, #ffffff);
+}
+
 .text-custom-green {
   color: var(--custom-green);
 }

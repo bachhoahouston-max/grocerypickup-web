@@ -467,9 +467,10 @@
   "Combo Sale Ended - Free Item Removed": "Ưu đãi combo đã kết thúc - Sản phẩm miễn phí đã bị xóa khỏi giỏ hàng",
   "Sale Ended - Price changed to regular price": "Ưu đãi đã kết thúc - Giá đã được thay đổi về giá thông thường",
   "Chat with us": "Trò chuyện với chúng tôi",
-  "Redeem": "Đổi thưởng",
-  "My Status": "Trạng thái",
+  "Redeem": "Đổi quà",
+  "My Status": "Điểm của tôi",
   "Upload": "Tải lên",
+  "Upload Receipt": "Tích điểm",
   "REWARDS MEMBER": "THÀNH VIÊN QUÀ TẶNG",
   "Available Points": "Điểm Thưởng",
   "pts in your cart": "điểm trong giỏ hàng",
@@ -574,7 +575,7 @@
   "Welcome! Review your receipt and submit to claim your points.": "Chào mừng! Hãy kiểm tra hóa đơn và gửi để nhận điểm.",
   "Shopped in store? Snap your receipt — we'll read it for you and add points at your tier rate once it's reviewed.": "Mua sắm tại cửa hàng? Chụp hóa đơn — chúng tôi sẽ tự đọc và cộng điểm theo hạng của bạn sau khi duyệt.",
   "Shopped in store? Snap your receipt to see how many points you'd earn. Membership is free.": "Mua sắm tại cửa hàng? Chụp hóa đơn để xem bạn sẽ nhận bao nhiêu điểm. Đăng ký thành viên miễn phí.",
-  "Scan receipt": "Quét hóa đơn",
+  "Scan receipt": "Chụp hình hóa đơn",
   "Opens your camera": "Mở máy ảnh",
   "Choose a photo": "Chọn ảnh",
   "Receipt": "Hóa đơn",
@@ -694,5 +695,8 @@
   "Save password": "Lưu mật khẩu",
   "Password must be at least 8 characters": "Mật khẩu phải có ít nhất 8 ký tự",
   "Passwords do not match": "Mật khẩu không khớp",
-  "Your password has been changed": "Mật khẩu của bạn đã được thay đổi"
+  "Your password has been changed": "Mật khẩu của bạn đã được thay đổi",
+  "Pickup at Store": "Nhận tại cửa hàng",
+  "Home Delivery": "Giao tận nhà",
+  "Ship It": "Gửi hàng"
 }
