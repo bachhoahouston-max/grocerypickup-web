@@ -156,25 +156,25 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
 
     <div
       key={i}
-      className=" bg-white w-full rounded-[12px] transition-all duration-300 relative shadow-sm "
+      className="flex flex-col bg-white w-full rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 relative"
     >
-      <div className="relative bg-white  py-2 rounded-2xl overflow-hidden">
+      <div className="relative bg-white">
 
 
         {/* Category Badge */}
-        <div className="absolute top-0 left-0 bg-green-100 text-green-700 text-xs font-medium px-3 py-1 rounded-full z-10">
+        <div className="absolute top-2 left-2 bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full z-10">
           {item?.categoryName}
         </div>
 
         {/* Favorite Button */}
         <div
-          className="absolute top-0 right-0 border-[3px] border-black rounded-full bg-white md:w-11 md:h-11 h-9 w-9 flex justify-center items-center shadow-md cursor-pointer  z-10"
+          className="absolute top-2 right-2 border border-gray-300 rounded-full bg-white md:w-9 md:h-9 h-8 w-8 flex justify-center items-center shadow-md cursor-pointer  z-10"
           onClick={toggleFavorite}
         >
           {isFavorite ? (
-            <FaHeart className="text-red-600 md:w-6 md:h-6 h-5 w-5" />
+            <FaHeart className="text-red-600 md:w-5 md:h-5 h-4 w-4" />
           ) : (
-            <FaRegHeart className="text-black md:w-6 md:h-6 h-5 w-5" />
+            <FaRegHeart className="text-black md:w-5 md:h-5 h-4 w-4" />
           )}
         </div>
 
@@ -190,19 +190,19 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
 
         </Link> */}
 
-        <div className="relative mx-2 md:h-68 h-48">
+        <div className="relative md:h-68 h-52">
           <Link href={url}>
             <Image
               src={item?.varients[0]?.image[0]}
               alt={item.imageAltName || "Product Image"}
               fill
               sizes="(max-width: 768px) 50vw, 300px"
-              className="md:object-contain object-cover rounded-xl cursor-pointer"
+              className="object-cover cursor-pointer"
             // onClick={() => router.push(`/SaleDetails/${item?.product?.slug}`)}
             />
           </Link>
           {isVendorClosed && (
-            <div className="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center z-10">
+            <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
               <span className="bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap text-center">
                 {t("Ordering Window Closed")}
               </span>
@@ -210,136 +210,127 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
           )}
         </div>
 
-        {/* Product Name */}
-
-        <div className="absolute bottom-0 right-0">
-          {isVendorClosed ? (
-            <div className="rounded-full flex items-center justify-end">
-              <span className="bg-gray-300 text-gray-600 font-semibold px-4 py-2 rounded-full text-sm">
-                {t("Unavailable")}
-              </span>
-            </div>
-          ) : item?.Quantity <= 0 ? (
-            <div className=" rounded-full flex items-center justify-end  ">
-              <button
-                className="  bg-gray-400 text-white font-semibold px-4 py-2 rounded-full text-sm cursor-not-allowed flex items-center gap-2"
-                disabled
-              >
-                {t("Out of Stock")}
-              </button>
-            </div>
-          ) : itemQuantity > 0 ? (
-            <div className="bg-gray-100 rounded-full flex items-center justify-end px-2 py-1">
-              <div
-                className="bg-custom-green  cursor-pointer rounded-full w-7 h-7 flex justify-center items-center transition-colors"
-                onClick={() => {
-                  const updatedCart = cartData.map((cartItem) => {
-                    if (cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0) {
-                      if (cartItem.qty > 1) {
-                        const newQty = cartItem.qty - 1;
-                        return {
-                          ...cartItem,
-                          qty: newQty,
-                          total: (newQty * (cartItem.price || 0)).toFixed(2),
-                        };
-                      } else {
-                        return null;
-                      }
-                    }
-                    return cartItem;
-                  });
-                  const updatedCartData = updatedCart.filter(f => f !== null)
-                  setCartData(updatedCartData);
-                  localStorage.setItem(
-                    "addCartDetail",
-                    JSON.stringify(updatedCartData)
-                  );
-                }}
-              >
-                <IoRemoveSharp className="text-white w-5 h-5" />
-              </div>
-
-              <p className="text-black text-lg font-semibold md:mx-4 mx-2 min-w-[10px] text-center">
-                {itemQuantity}
-              </p>
-
-              <div
-                className="bg-custom-green cursor-pointer rounded-full w-7 h-7 flex justify-center items-center transition-colors"
-                onClick={async () => {
-                  const existingCartItem = cartData.find((cartItem) => cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0);
-                  if (existingCartItem) {
-                    const availableQuantity = await handleQuantity(item);
-                    if (existingCartItem.qty + 1 > availableQuantity) {
-                      toaster({
-                        type: "error",
-                        message:
-                          "Item is not available in this quantity in stock. Please choose a different item.",
-                      });
-                      return
-                    }
-                    cartData.forEach(async (cartItem) => {
-                      if (cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0) {
-                        cartItem.qty = cartItem.qty + 1;
-                        cartItem.total = (
-                          (cartItem.price || 0) *
-                          cartItem.qty
-                        ).toFixed(2);
-                      }
-                    });
-                  }
-                  setCartData([...cartData]);
-                  localStorage.setItem(
-                    "addCartDetail",
-                    JSON.stringify([...cartData])
-                  );
-                }}
-              >
-                <IoAddSharp className="text-white w-5 h-5" />
-              </div>
-            </div>
-          ) : (
-            <div className=" rounded-full flex items-center justify-end  ">
-              <button
-                className="bg-custom-green bg-custom-green text-white font-semibold px-2 py-2 rounded-full text-sm cursor-pointer flex items-center gap-2 transition-colors"
-                onClick={handleAddToCart}
-              >
-                {/* {t("Add")}
-                <FiShoppingCart className="w-5 h-5" /> */}
-                <IoAddSharp className="text-white w-6 h-6" />
-              </button>
-            </div>
-          )}
-        </div>
-
       </div>
-      <div className="px-1 pb-1">
-        {/* Price and Add to Cart */}
-        <div className="md:flex justify-between items-center gap-3 ml-1">
-          {/* Price */}
-          <div className="flex flex-row flex-wrap items-baseline gap-x-2">
+      <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-0.5">
+        <h3 className="text-gray-900 md:text-base text-[15px] font-bold leading-snug min-h-[44px] line-clamp-2">
+          {lang === "en" ? item.name : item.vietnamiesName || item.name}
+        </h3>
+
+        <div className="mt-auto pt-1 flex flex-nowrap items-center justify-between gap-2">
+          <div className="flex flex-row flex-wrap items-baseline gap-x-1.5 min-w-0">
             {!isVendorClosed && (
-              <p className="text-[#E53935] md:text-xl text-[17px] font-bold">
-                {constant.currency}{" "}
+              <p className="price-text text-xl font-extrabold whitespace-nowrap">
+                {constant.currency}
                 {Number(item?.price_slot[0]?.our_price || 0).toFixed(2)}
               </p>
             )}
             {!isVendorClosed && hasOriginalPrice(item?.price_slot?.[0]) && (
-              <del className="text-custom-green text-sm font-medium">
-                {constant.currency}{" "}
+              <del className="text-gray-400 text-sm font-medium whitespace-nowrap">
+                {constant.currency}
                 {Number(item?.price_slot[0]?.other_price || 0).toFixed(2)}
               </del>
             )}
           </div>
 
-          {/* Add to Cart / Quantity Controls */}
+          <div className="ml-auto shrink-0">
+            {isVendorClosed ? (
+              <div className="rounded-full flex items-center justify-end">
+                <span className="bg-gray-300 text-gray-600 font-semibold px-3 py-2 rounded-xl text-xs">
+                  {t("Unavailable")}
+                </span>
+              </div>
+            ) : item?.Quantity <= 0 ? (
+              <div className=" rounded-full flex items-center justify-end  ">
+                <button
+                  className="  bg-gray-400 text-white font-semibold px-3 py-2 rounded-xl text-xs cursor-not-allowed flex items-center gap-2"
+                  disabled
+                >
+                  {t("Out of Stock")}
+                </button>
+              </div>
+            ) : itemQuantity > 0 ? (
+              <div className="flex items-stretch h-8 rounded-md overflow-hidden border border-[#EBD9CC] bg-white">
+                <div
+                  className="bg-[#FFF6EF] text-black cursor-pointer w-8 flex justify-center items-center transition-colors"
+                  onClick={() => {
+                    const updatedCart = cartData.map((cartItem) => {
+                      if (cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0) {
+                        if (cartItem.qty > 1) {
+                          const newQty = cartItem.qty - 1;
+                          return {
+                            ...cartItem,
+                            qty: newQty,
+                            total: (newQty * (cartItem.price || 0)).toFixed(2),
+                          };
+                        } else {
+                          return null;
+                        }
+                      }
+                      return cartItem;
+                    });
+                    const updatedCartData = updatedCart.filter(f => f !== null)
+                    setCartData(updatedCartData);
+                    localStorage.setItem(
+                      "addCartDetail",
+                      JSON.stringify(updatedCartData)
+                    );
+                  }}
+                >
+                  <IoRemoveSharp className="w-4 h-4 [&_path]:stroke-[60]" />
+                </div>
 
+                <p className="bg-white text-black text-sm font-bold w-7 flex justify-center items-center">
+                  {itemQuantity}
+                </p>
+
+                <div
+                  className="btn-add cursor-pointer w-8 flex justify-center items-center transition-colors"
+                  onClick={async () => {
+                    const existingCartItem = cartData.find((cartItem) => cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0);
+                    if (existingCartItem) {
+                      const availableQuantity = await handleQuantity(item);
+                      if (existingCartItem.qty + 1 > availableQuantity) {
+                        toaster({
+                          type: "error",
+                          message:
+                            "Item is not available in this quantity in stock. Please choose a different item.",
+                        });
+                        return
+                      }
+                      cartData.forEach(async (cartItem) => {
+                        if (cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0) {
+                          cartItem.qty = cartItem.qty + 1;
+                          cartItem.total = (
+                            (cartItem.price || 0) *
+                            cartItem.qty
+                          ).toFixed(2);
+                        }
+                      });
+                    }
+                    setCartData([...cartData]);
+                    localStorage.setItem(
+                      "addCartDetail",
+                      JSON.stringify([...cartData])
+                    );
+                  }}
+                >
+                  <IoAddSharp className="w-4 h-4 [&_path]:stroke-[60]" />
+                </div>
+              </div>
+            ) : (
+              <div className=" rounded-full flex items-center justify-end  ">
+                <button
+                  className="btn-add w-11 h-11 rounded-xl shadow-md cursor-pointer flex items-center justify-center transition-colors"
+                  onClick={handleAddToCart}
+                >
+                  {/* {t("Add")}
+                <FiShoppingCart className="w-5 h-5" /> */}
+                  <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-
-
-        <h3 className="text-black md:text-md text-sm font-medium min-h-[40px] line-clamp-2 px-2 text-center">
-          {lang === "en" ? item.name : item.vietnamiesName || item.name}
-        </h3>
-
       </div>
     </div>
   );

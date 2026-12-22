@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
-import { Upload, ImagePlus, ChevronRight, Camera, CheckCircle2, Loader2, Pencil, CalendarDays, Store, ReceiptText } from "lucide-react";
+import { Upload, ImagePlus, ChevronRight, Camera, CheckCircle2, Loader2, Pencil, CalendarDays, Store, ReceiptText, Gift, UserRound } from "lucide-react";
 import moment from "moment";
 import Compressor from "compressorjs";
 import { cartContext, userContext, languageContext } from "./_app";
@@ -18,9 +18,9 @@ import TierBadge, { tierColor } from "@/components/TierBadge";
 import TierCrown from "@/components/TierCrown";
 
 const TABS = [
-  { key: "redeem", label: "Redeem" },
-  { key: "status", label: "My Status" },
-  { key: "upload", label: "Upload" },
+  { key: "redeem", label: "Redeem", Icon: Gift },
+  { key: "status", label: "My Status", Icon: UserRound },
+  { key: "upload", label: "Upload Receipt", Icon: Upload },
 ];
 
 const BRAND_BLUE = "#0B4F8A";
@@ -179,24 +179,24 @@ function Rewards(props) {
     <div className="bg-[#F4F8FC] w-full min-h-screen pb-32 md:pb-16">
       <div className="max-w-7xl mx-auto px-4">
         {/* Tabs */}
-        <div className="grid grid-cols-3 pt-4 md:pt-8">
-          {TABS.map((x) => (
-            <button
-              key={x.key}
-              type="button"
-              onClick={() => changeTab(x.key)}
-              className="flex flex-col items-center cursor-pointer"
-            >
-              <span
-                className={`text-base md:text-lg font-semibold ${tab === x.key ? "text-[#0B4F8A]" : "text-[#3b6ea5]"}`}
+        <div className="grid grid-cols-3 gap-2 md:gap-4 pt-4 md:pt-8 pb-2 max-w-3xl mx-auto">
+          {TABS.map((x) => {
+            const active = tab === x.key;
+            return (
+              <button
+                key={x.key}
+                type="button"
+                onClick={() => changeTab(x.key)}
+                className={`flex items-center justify-center gap-1.5 md:gap-2 h-11 md:h-12 rounded-full border border-b-[3px] cursor-pointer font-semibold text-sm md:text-base shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition active:translate-y-0.5 ${active
+                    ? "bg-[#14532D] border-[#14532D] text-white"
+                    : "bg-white border-gray-200 text-[#14532D] hover:bg-gray-50"
+                  }`}
               >
-                {t(x.label)}
-              </span>
-              <span
-                className={`mt-2 h-1 w-24 md:w-32 rounded-full ${tab === x.key ? "bg-[#0B4F8A]" : "bg-transparent"}`}
-              />
-            </button>
-          ))}
+                <x.Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={2} />
+                <span className="truncate">{t(x.label)}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Points header */}

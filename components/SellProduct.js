@@ -245,138 +245,110 @@ const SellProduct = ({ loader, toaster }) => {
               return (
                 <div
                   key={i}
-                  className={`grid bg-white w-full rounded-[12px] transition-all duration-300 relative shadow-sm hover:shadow-md ${(saleData.length % 2 != 0 && saleData.length === i + 1) ? 'col-span-2' : 'col-span-1'}`} // p-2.5 
+                  className={`flex flex-col bg-white w-full rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 ${(saleData.length % 2 != 0 && saleData.length === i + 1) ? 'col-span-2 md:col-span-1' : 'col-span-1'}`}
                 >
-                  <div className="absolute top-0 left-0 z-10">
-                    <div className="flex items-center gap-2 bg-gradient-to-r to-[#2E7D32] from-[#0F3D2E] text-white px-3 py-1  text-white px-3 rounded-br-4xl rounded-tl-2xl rounded-tr-md -rounded-bl-md shadow-lg border-b-3 border-r-3 border-[#F2D27A]">
-                      <span className="text-[#F2D27A] text-lg animate-vibrate"><AlarmClock className="text-[#F2D27A]" /></span>
-                      <div className="flex flex-col leading-tight">
-                        <span className="text-[8px] font-bold text-[#F2D27A] uppercase tracking-widest">Flash Deal</span>
-                        <span className="text-[12px] font-bold text-white tracking-wide">
-                          {currentSale?.days}d : {currentSale?.hours}h : {currentSale?.minutes}m
-                        </span>
-                      </div>
+                  {/* Flash deal banner */}
+                  <div className="flex items-center gap-2 bg-gradient-to-r from-[#0F3D2E] to-[#2E7D32] text-white px-3 py-1.5">
+                    <AlarmClock className="w-6 h-6 text-[#F2D27A] shrink-0" />
+                    <div className="flex flex-col leading-tight">
+                      <span className="text-[10px] font-bold text-[#F2D27A] uppercase tracking-widest">Flash Deal</span>
+                      <span className="text-[13px] font-bold tracking-wide">
+                        {currentSale?.days ?? 0}d : {currentSale?.hours ?? 0}h : {currentSale?.minutes ?? 0}m
+                      </span>
                     </div>
                   </div>
-                  {/* Category Badge */}
-                  {/* <div className="absolute top-3 left-3 bg-green-100 text-green-700 text-xs font-medium px-3 py-1 rounded-full z-10">
-                    {item.product?.categoryName}
-                  </div> */}
-                  <div className="relative bg-white py-2 rounded-2xl overflow-hidden ">
 
-                    <div className="relative">
-                      {/* Sale Timer */}
-
-                      <div className="relative mx-2 md:h-68 h-48">
-                        <Link href={`/SaleDetails/${item?.product?.slug}`}>
-                          <Image
-                            src={item.product?.varients[0]?.image[0]}
-                            alt={item.product?.name || "Product Image"}
-                            fill
-                            sizes="(max-width: 768px) 50vw, 300px"
-                            className="md:object-contain object-cover rounded-xl cursor-pointer"
-                          // onClick={() => router.push(`/SaleDetails/${item?.product?.slug}`)}
-                          />
-                        </Link>
-                        {isVendorClosed && (
-                          <div className="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center z-10">
-                            <span className="bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap text-center">
-                              {t("Ordering Window Closed")}
-                            </span>
-                          </div>
-                        )}
+                  {/* Image */}
+                  <div className="relative h-44 md:h-60">
+                    <Link href={`/SaleDetails/${item?.product?.slug}`}>
+                      <Image
+                        src={item.product?.varients?.[0]?.image?.[0]}
+                        alt={item.product?.name || "Product Image"}
+                        fill
+                        sizes="(max-width: 768px) 50vw, 300px"
+                        className="object-cover cursor-pointer"
+                      />
+                    </Link>
+                    {isVendorClosed && (
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
+                        <span className="bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap text-center">
+                          {t("Ordering Window Closed")}
+                        </span>
                       </div>
-                      <div className="absolute bottom-0 right-0">
-                        {isVendorClosed ? (
-                          <div className="rounded-full flex items-center justify-end">
-                            <span className="bg-gray-300 text-gray-600 font-semibold px-4 py-2 rounded-full text-sm">
-                              {t("Unavailable")}
+                    )}
+                  </div>
+
+                  <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-1">
+                    {/* Name */}
+                    <h3 className="text-gray-900 font-bold text-[15px] md:text-base leading-snug line-clamp-2 min-h-[44px]">
+                      {lang === "en"
+                        ? item.product?.name
+                        : item.product?.vietnamiesName || item.product?.name}
+                    </h3>
+
+                    {/* Low stock pill */}
+                    {!isVendorClosed && item.product?.Quantity > 0 && item.product?.Quantity < 5 && (
+                      <span className="self-start mt-1 bg-red-50 text-red-600 text-[12px] font-semibold px-2.5 py-0.5 rounded-full">
+                        {t("Only {{count}} left in stock", { count: item.product?.Quantity })}
+                      </span>
+                    )}
+
+                    {/* Price + action */}
+                    <div className="relative mt-auto pt-1 min-h-[44px] flex items-end justify-between gap-2">
+                      {!isVendorClosed && (
+                        <div className="flex flex-col gap-1 min-w-0">
+                          <div className="flex items-baseline gap-1.5 flex-wrap">
+                            <span className="price-text text-xl font-extrabold">${item.price}</span>
+                            {Number(item?.price_slot?.our_price) > 0 && (
+                              <span className="text-gray-400 text-sm line-through">
+                                ${Number(item.price_slot.our_price).toFixed(2)}
+                              </span>
+                            )}
+                          </div>
+                          {Number(item?.price_slot?.our_price) > Number(item.price) && (
+                            <span className="self-start bg-red-50 text-red-600 text-[12px] font-semibold px-2 py-0.5 rounded-md">
+                              {t("Save amount")} ${(item.price_slot.our_price - item.price).toFixed(2)}
                             </span>
-                          </div>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="absolute right-0 bottom-0 z-10">
+                        {isVendorClosed ? (
+                          <span className="bg-gray-300 text-gray-600 font-semibold px-3 py-2 rounded-xl text-xs">
+                            {t("Unavailable")}
+                          </span>
                         ) : item?.product?.Quantity <= 0 ? (
-                          <button className="w-full py-2 bg-gray-400 text-white font-semibold rounded-full cursor-not-allowed">
+                          <span className="bg-gray-300 text-gray-600 font-semibold px-3 py-2 rounded-xl text-xs">
                             {t("Out of Stock")}
-                          </button>
+                          </span>
                         ) : itemQuantity > 0 ? (
-                          <div className="flex justify-center items-center ">
-                            <div className="flex justify-between items-center gap-2 md:w-[200px] w-[150px] bg-gray-100 p-1 rounded-2xl">
-                              <div
-                                className="bg-custom-green cursor-pointer rounded-full p-2 flex justify-center items-center"
-                                onClick={() => handleRemoveFromCart(item)}
-                              >
-                                <IoRemoveSharp className="text-white w-5 h-5" />
-                              </div>
-                              <p className="text-center font-medium text-black">
-                                {itemQuantity}
-                              </p>
-                              <div
-                                className="bg-custom-green cursor-pointer rounded-full p-2 flex justify-center items-center"
-                                onClick={() => handleAddToCart(item)}
-                              >
-                                <IoAddSharp className="text-white w-5 h-5" />
-                              </div>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="mx-auto">
+                          <div className="flex flex-col md:flex-row items-stretch overflow-hidden rounded-md border border-[#EBD9CC] bg-white">
                             <button
-                              className="bg-custom-green bg-custom-green text-white font-semibold px-2 py-2 rounded-full text-sm cursor-pointer flex items-center gap-2 transition-colors"
+                              className="bg-[#FFF6EF] text-black w-8 h-8 md:w-9 flex items-center justify-center cursor-pointer"
+                              onClick={() => handleRemoveFromCart(item)}
+                            >
+                              <IoRemoveSharp className="w-4 h-4 [&_path]:stroke-[60]" />
+                            </button>
+                            <span className="bg-white text-center font-bold text-sm text-black flex items-center justify-center h-6 md:h-auto md:w-8">{itemQuantity}</span>
+                            <button
+                              className="btn-add w-8 h-8 md:w-9 flex items-center justify-center cursor-pointer"
                               onClick={() => handleAddToCart(item)}
                             >
-                              {/* <FiShoppingCart className="w-5 h-5" />
-                            {t("Add")} */}
-                              <IoAddSharp className="text-white w-6 h-6" />
+                              <IoAddSharp className="w-4 h-4 [&_path]:stroke-[60]" />
                             </button>
                           </div>
+                        ) : (
+                          <button
+                            className="btn-add w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer shadow-md"
+                            onClick={() => handleAddToCart(item)}
+                          >
+                            <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
+                          </button>
                         )}
                       </div>
                     </div>
                   </div>
-
-                  <div className="px-1 pb-1">
-
-                    {!isVendorClosed && (
-                      <div className="flex items-center md:justify-start justify-start md:gap-3 gap-1 mb-1 md:px-1">
-                        <span className="text-[#E53935]  text-[17px] md:text-xl font-bold">
-                          ${item.price}
-                        </span>
-                        {item?.price_slot?.our_price > 0 && (
-                          <span className="text-gray-500 text-sm line-through">
-                            ${Number(item.price_slot?.our_price)?.toFixed(2)}
-                          </span>
-                        )}
-                        {item.product?.price_slot?.[0]?.our_price && (
-                          <span className=" bg-red-100 text-red-600 text-[12px] px-1 py-1 rounded font-bold">
-                            {/* {Math.round(
-                          ((item.price_slot?.our_price - item.price) /
-                            item.price_slot?.our_price) *
-                          100
-                        )}
-                        % OFF */}
-                            {t("Save amount")} $
-                            {(item.price_slot?.our_price - item.price).toFixed(2)}
-                          </span>
-                        )}
-                      </div>
-                    )}
-                    {!isVendorClosed && item.product?.Quantity < 5 && (
-                      <p className="text-red-600 font-bold text-[12px]">
-                        {t("Only {{count}} left in stock", { count: item.product?.Quantity })}
-                      </p>
-                    )}
-
-                    <div className="flex md:justify-start md:items-center md:px-1">
-                      <h3 className="text-black font-medium text-sm md:text-md min-h-[40px] line-clamp-2 text-center">
-                        {lang === "en"
-                          ? item.product?.name
-                          : item.product?.vietnamiesName || item.product?.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Price Section */}
-
-                  {/* Add to Cart / Quantity Controls */}
                 </div>
               );
             })}

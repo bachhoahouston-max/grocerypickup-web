@@ -44,6 +44,30 @@ function App({ Component, pageProps }) {
     const loadWebBackgroundColor = async () => {
       try {
         const res = await Api("get", "getsetting", "", router);
+        const hex = /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+        const btn = res?.setting?.[0]?.buttonColor;
+        const btnIcon = res?.setting?.[0]?.buttonIconColor;
+        if (!cancelled && typeof btn === "string" && hex.test(btn)) {
+          document.documentElement.style.setProperty("--button-color", btn);
+        }
+        if (!cancelled && typeof btnIcon === "string" && hex.test(btnIcon)) {
+          document.documentElement.style.setProperty("--button-icon-color", btnIcon);
+        }
+        const priceColor = res?.setting?.[0]?.priceColor;
+        const priceBg = res?.setting?.[0]?.priceBackgroundColor;
+        const root = document.documentElement.style;
+        if (!cancelled) {
+          if (typeof priceColor === "string" && hex.test(priceColor)) {
+            root.setProperty("--price-color", priceColor);
+          }
+          if (typeof priceBg === "string" && hex.test(priceBg)) {
+            root.setProperty("--price-bg", priceBg);
+            root.setProperty("--price-pad", "0 6px");
+          } else {
+            root.removeProperty("--price-bg");
+            root.removeProperty("--price-pad");
+          }
+        }
         const color = res?.setting?.[0]?.webBackgroundColor;
         if (!cancelled && typeof color === "string" &&
           /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(color)) {
@@ -483,8 +507,8 @@ function App({ Component, pageProps }) {
 
       {/* Chatbot widget */}
       <Script
-        src="https://aichatbot.bachhoahouston.com/widget.js"
-        data-api="https://aichatbot.bachhoahouston.com/api/chat"
+        src="https://grocery-aichatbot.vercel.app/widget.js"
+        data-api="https://grocery-aichatbot.vercel.app/api/chat"
         data-title="Bach Hoa Houston"
         data-greeting="Hi! How can I help you today?"
         data-color="#2D7D32"

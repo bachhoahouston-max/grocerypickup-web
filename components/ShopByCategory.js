@@ -28,7 +28,7 @@ const CategoryCard = ({ item, url, router }) => {
       href={url}
     >
       <div className="relative mb-3">
-        <div className="relative w-28 h-28 md:w-28 md:h-28 rounded-full group-hover:shadow-xl group-hover:scale-105 shadow-md transition-all duration-300">
+        <div className="relative w-[134px] h-[134px] md:w-[134px] md:h-[134px] rounded-full group-hover:shadow-xl group-hover:scale-105 shadow-md transition-all duration-300">
           <Image
             src={item?.image}
             alt={item?.name || "Category"}
@@ -86,7 +86,7 @@ function ShopByCategory() {
     <div className="bg-transparent mt-4 mb-0  ">
       <div className="hidden md:block md:w-full mx-auto">
         <h1 className="text-xl md:text-[28px] text-[#2E7D32] font-semibold  leading-[36px] tracking-[0]  md:mb-5 mb-2 py-2 hidden md:flex">
-          {/* {t("Shop By Category")} */}
+
           <ShoppingCart className="text-[#2E7D32] h-8 w-8 mr-2" />{" "}
           {t("Browse by Category")}
         </h1>
@@ -108,7 +108,7 @@ function ShopByCategory() {
               href="/categories/all?category=all&sort_by=new"
             >
               <div className="relative mb-2">
-                <div className="relative w-28 h-28 md:w-28 md:h-28 rounded-full  group-hover:scale-105 transition-all duration-300">
+                <div className="relative w-[134px] h-[134px] md:w-[134px] md:h-[134px] rounded-full  group-hover:scale-105 transition-all duration-300">
                   <Image
                     src="/NewArrival.png"
                     alt="Category"
@@ -159,7 +159,7 @@ function ShopByCategory() {
 
       {/* Mobile Category Row */}
       <div className="md:hidden" style={{ maxWidth: width - 32 }}>
-        <div className="flex items-center justify-between mb-2 px-1">
+        {/* <div className="flex items-center justify-between mb-2 px-1">
           <h2 className="text-lg font-bold text-custom-green">{t("Categories")}</h2>
           <Link
             href="/categories/all?category=all"
@@ -168,7 +168,7 @@ function ShopByCategory() {
             {t("View all")}
             <IoIosArrowForward className="w-4 h-4" />
           </Link>
-        </div>
+        </div> */}
         <div className=" overflow-x-auto scrollbar-hide px-1 w-full">
           <div className="flex gap-1.5 w-full min-w-0">
             {/* Buy it again */}
@@ -178,7 +178,7 @@ function ShopByCategory() {
                 router.push(user?.token ? `/categories/${BUY_IT_AGAIN_SLUG}` : "/rewards")
               }
             >
-              <div className="relative w-[54px] h-[54px] mb-2">
+              <div className="relative w-[65px] h-[65px] mb-2">
                 <Image
                   src="/BuyItAgain.png"
                   alt={t("Buy it again")}
@@ -198,7 +198,7 @@ function ShopByCategory() {
                 router.push("/categories/all?category=all&sort_by=new")
               }
             >
-              <div className="relative w-[54px] h-[54px] mb-2">
+              <div className="relative w-[65px] h-[65px] mb-2">
                 <Image
                   src="/NewArrival.png"
                   alt={t("New Arrivals")}
@@ -218,7 +218,7 @@ function ShopByCategory() {
                 className="flex flex-col items-center bg-white rounded-[5px] shadow-sm p-2 min-w-[76px] flex-shrink-0 cursor-pointer transition-transform hover:-translate-y-1"
                 onClick={() => router.push(`/categories/${category?.slug}`)}
               >
-                <div className="relative w-[54px] h-[54px] mb-2">
+                <div className="relative w-[65px] h-[65px] mb-2">
                   <Image
                     src={category?.image}
                     alt={category?.name || "Category"}

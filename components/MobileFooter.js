@@ -41,7 +41,7 @@ function MobileFooter() {
 
   return (
     <div className="relative">
-      <div className="absolute left-1/2 -translate-x-1/2 -top-6 z-20 flex flex-col items-center">
+      <div className="absolute left-1/2 -translate-x-1/2 -top-5 z-20 flex flex-col items-center">
         <button
           type="button"
           onClick={() => router.push("/Cart")}
@@ -54,7 +54,7 @@ function MobileFooter() {
             </span>
           )}
         </button>
-        <p className={`text-[11px] mt-0 ${isCartActive ? "text-custom-green font-medium" : "text-black"}`}>
+        <p className={`text-center whitespace-nowrap leading-tight text-[11px] -mt-0.5 ${isCartActive ? "text-custom-green font-medium" : "text-black"}`}>
           {t("Cart")}
         </p>
       </div>
@@ -88,7 +88,7 @@ function TabItem({ item, isActive, onClick }) {
   const color = isActive ? "text-custom-green" : "text-black";
   return (
     <div
-      className={`flex flex-col justify-center items-center mx-1.5 py-1 rounded-xl cursor-pointer ${isActive ? "bg-[#BFE3C0]" : ""}`}
+      className={`flex flex-col justify-center items-center mx-0.5 px-1 h-[52px] rounded-xl cursor-pointer ${isActive ? "bg-[#BFE3C0]" : ""}`}
       onClick={onClick}
     >
       <div className="relative">
@@ -99,7 +99,7 @@ function TabItem({ item, isActive, onClick }) {
           </span>
         )}
       </div>
-      <p className={`text-[11px] mt-0.5 ${isActive ? "font-medium" : ""} ${color}`}>{item.label}</p>
+      <p className={`w-full text-center whitespace-nowrap leading-tight text-[11px] mt-0.5 ${isActive ? "font-medium" : ""} ${color}`}>{item.label}</p>
     </div>
   );
 }
