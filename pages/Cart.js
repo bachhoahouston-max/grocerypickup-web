@@ -837,7 +837,7 @@ function Cart(props) {
 
                                                                 <p className="text-[12px] text-gray-700 text-start max-w-[430px]">
                                                                     {t(
-                                                                        "*Note: Bach Hoa Houston will hold your order until close of the next business day if your order isn’t picked up within your scheduled pick up date, after that your order will be cancelled and refunded less 5% restocking fee"
+
                                                                     )}
                                                                 </p>
                                                                 <p className="text-[12px] text-gray-700 text-start max-w-[430px]">
@@ -996,7 +996,7 @@ function Cart(props) {
                                                                 {opt.id === "localDelivery" && (
                                                                     <p className="text-[12px] text-gray-700 text-start">
                                                                         {t(
-                                                                            "*Note: Bach Hoa Houston will hold your order until close of the next business day if your order isn’t picked up within your scheduled pick up date, after that your order will be cancelled and refunded less 5% restocking fee"
+
                                                                         )}
                                                                     </p>
                                                                 )}
