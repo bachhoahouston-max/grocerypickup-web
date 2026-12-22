@@ -158,7 +158,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
       key={i}
       className="flex flex-col bg-white w-full rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 relative"
     >
-      <div className="relative bg-white pt-2">
+      <div className="relative bg-white">
 
 
         {/* Category Badge */}
@@ -190,19 +190,19 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
 
         </Link> */}
 
-        <div className="relative mx-2 mt-8 md:h-60 h-44">
+        <div className="relative md:h-68 h-52">
           <Link href={url}>
             <Image
               src={item?.varients[0]?.image[0]}
               alt={item.imageAltName || "Product Image"}
               fill
               sizes="(max-width: 768px) 50vw, 300px"
-              className="object-contain rounded-xl cursor-pointer"
+              className="object-cover cursor-pointer"
             // onClick={() => router.push(`/SaleDetails/${item?.product?.slug}`)}
             />
           </Link>
           {isVendorClosed && (
-            <div className="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center z-10">
+            <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
               <span className="bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap text-center">
                 {t("Ordering Window Closed")}
               </span>
@@ -211,21 +211,21 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
         </div>
 
       </div>
-      <div className="flex flex-col flex-1 px-3 pb-3 pt-1">
+      <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-0.5">
         <h3 className="text-gray-900 md:text-base text-[15px] font-bold leading-snug min-h-[44px] line-clamp-2">
           {lang === "en" ? item.name : item.vietnamiesName || item.name}
         </h3>
 
-        <div className="mt-auto pt-2 flex flex-nowrap items-center justify-between gap-2">
+        <div className="mt-auto pt-1 flex flex-nowrap items-center justify-between gap-2">
           <div className="flex flex-row flex-wrap items-baseline gap-x-1.5 min-w-0">
             {!isVendorClosed && (
-              <p className="text-[#C62828] text-[17px] md:text-lg font-extrabold whitespace-nowrap">
+              <p className="price-text text-xl font-extrabold whitespace-nowrap">
                 {constant.currency}
                 {Number(item?.price_slot[0]?.our_price || 0).toFixed(2)}
               </p>
             )}
             {!isVendorClosed && hasOriginalPrice(item?.price_slot?.[0]) && (
-              <del className="text-gray-400 text-xs font-medium whitespace-nowrap">
+              <del className="text-gray-400 text-sm font-medium whitespace-nowrap">
                 {constant.currency}
                 {Number(item?.price_slot[0]?.other_price || 0).toFixed(2)}
               </del>
@@ -249,9 +249,9 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
               </button>
             </div>
           ) : itemQuantity > 0 ? (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-stretch h-8 rounded-md overflow-hidden border border-[#EBD9CC] bg-white">
               <div
-                className="btn-add cursor-pointer rounded-xl w-8 h-8 flex justify-center items-center transition-colors"
+                className="bg-[#FFF6EF] text-black cursor-pointer w-8 flex justify-center items-center transition-colors"
                 onClick={() => {
                   const updatedCart = cartData.map((cartItem) => {
                     if (cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0) {
@@ -276,15 +276,15 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
                   );
                 }}
               >
-                <IoRemoveSharp className="w-4 h-4" />
+                <IoRemoveSharp className="w-4 h-4 [&_path]:stroke-[60]" />
               </div>
 
-              <p className="text-black text-sm font-semibold min-w-[14px] text-center">
+              <p className="bg-white text-black text-sm font-bold w-7 flex justify-center items-center">
                 {itemQuantity}
               </p>
 
               <div
-                className="btn-add cursor-pointer rounded-xl w-8 h-8 flex justify-center items-center transition-colors"
+                className="btn-add cursor-pointer w-8 flex justify-center items-center transition-colors"
                 onClick={async () => {
                   const existingCartItem = cartData.find((cartItem) => cartItem._id === item._id && (cartItem.priceSlotIndex ?? 0) === 0);
                   if (existingCartItem) {
@@ -314,7 +314,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
                   );
                 }}
               >
-                <IoAddSharp className="w-4 h-4" />
+                <IoAddSharp className="w-4 h-4 [&_path]:stroke-[60]" />
               </div>
             </div>
           ) : (
@@ -325,7 +325,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
               >
                 {/* {t("Add")}
                 <FiShoppingCart className="w-5 h-5" /> */}
-                <IoAddSharp className="w-7 h-7" />
+                <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
               </button>
             </div>
           )}

@@ -53,6 +53,21 @@ function App({ Component, pageProps }) {
         if (!cancelled && typeof btnIcon === "string" && hex.test(btnIcon)) {
           document.documentElement.style.setProperty("--button-icon-color", btnIcon);
         }
+        const priceColor = res?.setting?.[0]?.priceColor;
+        const priceBg = res?.setting?.[0]?.priceBackgroundColor;
+        const root = document.documentElement.style;
+        if (!cancelled) {
+          if (typeof priceColor === "string" && hex.test(priceColor)) {
+            root.setProperty("--price-color", priceColor);
+          }
+          if (typeof priceBg === "string" && hex.test(priceBg)) {
+            root.setProperty("--price-bg", priceBg);
+            root.setProperty("--price-pad", "0 6px");
+          } else {
+            root.removeProperty("--price-bg");
+            root.removeProperty("--price-pad");
+          }
+        }
         const color = res?.setting?.[0]?.webBackgroundColor;
         if (!cancelled && typeof color === "string" &&
           /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(color)) {

@@ -259,18 +259,18 @@ const SellProduct = ({ loader, toaster }) => {
                   </div>
                 
                   {/* Image */}
-                  <div className="relative mx-2 mt-2 h-44 md:h-60">
+                  <div className="relative h-44 md:h-60">
                     <Link href={`/SaleDetails/${item?.product?.slug}`}>
                       <Image
                         src={item.product?.varients?.[0]?.image?.[0]}
                         alt={item.product?.name || "Product Image"}
                         fill
                         sizes="(max-width: 768px) 50vw, 300px"
-                        className="object-contain rounded-xl cursor-pointer"
+                        className="object-cover cursor-pointer"
                       />
                     </Link>
                     {isVendorClosed && (
-                      <div className="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center z-10">
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
                         <span className="bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap text-center">
                           {t("Ordering Window Closed")}
                         </span>
@@ -278,7 +278,7 @@ const SellProduct = ({ loader, toaster }) => {
                     )}
                   </div>
                 
-                  <div className="flex flex-col flex-1 px-3 pb-3 pt-2">
+                  <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-1">
                     {/* Name */}
                     <h3 className="text-gray-900 font-bold text-[15px] md:text-base leading-snug line-clamp-2 min-h-[44px]">
                       {lang === "en"
@@ -294,11 +294,11 @@ const SellProduct = ({ loader, toaster }) => {
                     )}
                 
                     {/* Price + action */}
-                    <div className="relative mt-auto pt-2 min-h-[44px] flex items-end justify-between gap-2">
+                    <div className="relative mt-auto pt-1 min-h-[44px] flex items-end justify-between gap-2">
                       {!isVendorClosed && (
                         <div className="flex flex-col gap-1 min-w-0">
                           <div className="flex items-baseline gap-1.5 flex-wrap">
-                            <span className="text-[#C62828] text-xl font-extrabold">${item.price}</span>
+                            <span className="price-text text-xl font-extrabold">${item.price}</span>
                             {Number(item?.price_slot?.our_price) > 0 && (
                               <span className="text-gray-400 text-sm line-through">
                                 ${Number(item.price_slot.our_price).toFixed(2)}
@@ -323,19 +323,19 @@ const SellProduct = ({ loader, toaster }) => {
                             {t("Out of Stock")}
                           </span>
                         ) : itemQuantity > 0 ? (
-                          <div className="flex flex-col md:flex-row items-center gap-1 md:gap-2 bg-gray-100 rounded-2xl p-1">
+                          <div className="flex flex-col md:flex-row items-stretch overflow-hidden rounded-md border border-[#EBD9CC] bg-white">
                             <button
-                              className="btn-add w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer"
+                              className="bg-[#FFF6EF] text-black w-8 h-8 md:w-9 flex items-center justify-center cursor-pointer"
                               onClick={() => handleRemoveFromCart(item)}
                             >
-                              <IoRemoveSharp className="w-4 h-4" />
+                              <IoRemoveSharp className="w-4 h-4 [&_path]:stroke-[60]" />
                             </button>
-                            <span className="text-center font-semibold text-sm text-black">{itemQuantity}</span>
+                            <span className="bg-white text-center font-bold text-sm text-black flex items-center justify-center h-6 md:h-auto md:w-8">{itemQuantity}</span>
                             <button
-                              className="btn-add w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer"
+                              className="btn-add w-8 h-8 md:w-9 flex items-center justify-center cursor-pointer"
                               onClick={() => handleAddToCart(item)}
                             >
-                              <IoAddSharp className="w-4 h-4" />
+                              <IoAddSharp className="w-4 h-4 [&_path]:stroke-[60]" />
                             </button>
                           </div>
                         ) : (
@@ -343,7 +343,7 @@ const SellProduct = ({ loader, toaster }) => {
                             className="btn-add w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer shadow-md"
                             onClick={() => handleAddToCart(item)}
                           >
-                            <IoAddSharp className="w-7 h-7" />
+                            <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
                           </button>
                         )}
                       </div>

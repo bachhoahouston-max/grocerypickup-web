@@ -105,6 +105,14 @@ body {
   }
 }
 
+/* Product price text; color and optional background come from admin settings */
+.price-text {
+  color: var(--price-color, #c62828);
+  background-color: var(--price-bg, transparent);
+  padding: var(--price-pad, 0);
+  border-radius: 8px;
+}
+
 .btn-add {
   background-color: var(--button-color, #2e7d32);
   color: var(--button-icon-color, #ffffff);

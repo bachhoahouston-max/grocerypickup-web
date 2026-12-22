@@ -776,22 +776,24 @@ function ProductDetails(props) {
 
                     {isVendorClosed ? null : isInCart ? (
                       <>
-                        <div className="p-1 flex justify-between mt-7 md:mt-20 w-[250px] bg-gray-100 rounded-2xl">
-                          <div
-                            className="px-2.5 py-2 bg-custom-green cursor-pointer  rounded-full flex justify-center items-center"
+                        <div className="flex items-stretch mt-7 md:mt-20 w-[250px] h-12 rounded-md overflow-hidden border border-[#EBD9CC] bg-white">
+                          <button
+                            type="button"
+                            className="flex-1 bg-[#FFF6EF] cursor-pointer flex justify-center items-center text-black active:opacity-80"
                             onClick={handleDecreaseQty}
                           >
-                            <IoRemoveSharp className="text-white text-lg" />
-                          </div>
-                          <p className="text-black md:text-xl text-lg font-medium text-center px-3  py-1">
+                            <IoRemoveSharp className="text-2xl [&_path]:stroke-[60]" />
+                          </button>
+                          <p className="flex-1 bg-white text-black md:text-xl text-lg font-bold flex justify-center items-center">
                             {availableQty}
                           </p>
-                          <div
-                            className="rounded-full bg-custom-green cursor-pointer px-2.5 py-2 flex justify-center items-center"
+                          <button
+                            type="button"
+                            className="btn-add flex-1 cursor-pointer flex justify-center items-center active:opacity-80"
                             onClick={handleIncreaseQty}
                           >
-                            <IoAddSharp className=" text-white text-lg" />
-                          </div>
+                            <IoAddSharp className="text-2xl [&_path]:stroke-[60]" />
+                          </button>
                         </div>
                       </>
                     ) : productsId.Quantity <= 0 ? (

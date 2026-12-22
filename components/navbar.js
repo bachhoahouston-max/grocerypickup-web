@@ -875,7 +875,7 @@ const Navbar = (props) => {
                 router.push("/Cart");
               }}
             >
-              <ShoppingCart className="text-black" size={28} />
+              <ShoppingCart className="text-[#F28020]" size={28} />
               {cartData.length > 0 && (
                 <span className="absolute -top-2 -right-2 bg-custom-green text-white text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">
                   {cartlenth}
@@ -933,7 +933,7 @@ const Navbar = (props) => {
               className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full active:bg-gray-100"
               onClick={() => router.push("/Cart")}
             >
-              <ShoppingCart className="text-custom-green" size={28} />
+              <ShoppingCart className="text-[#F28020]" size={28} />
               {cartlenth > 0 && (
                 <span className="absolute top-0 right-0 bg-custom-green text-white text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">
                   {cartlenth}

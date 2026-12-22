@@ -77,9 +77,9 @@ export default function Home(props) {
               ].map(({ label, Icon }) => (
                 <div
                   key={label}
-                  className="flex flex-col items-center justify-center gap-2 py-3 md:py-4 px-1 text-center"
+                  className="flex flex-col items-center justify-center gap-0 py-1 md:py-1.5 px-1 text-center"
                 >
-                  <Icon className="w-7 h-7 md:w-9 md:h-9 text-[#464428]" strokeWidth={1.8} />
+                  <Icon className="w-6 h-6 md:w-8 md:h-8 text-[#464428]" strokeWidth={1.8} />
                   <p className="text-[12px] md:text-[20px] font-bold text-[#464428]">
                     {t(label)}
                   </p>
