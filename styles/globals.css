@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
 @import "tailwindcss";
@@ -430,3 +431,429 @@ body {
     max-width: none !important;
   }
 }
+=======
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --custom-green: #2e7d32;
+  --custom-black: #292727;
+  --custom-Gold: #f38021;
+  --custom-lightGreen: #cadecb;
+  --breakpoint-3xl: 1922px;
+}
+
+body {
+  background: var(--web-background);
+  color: var(--foreground);
+  font-family: var(--font-poppins);
+  /* ✅ Default site-wide font */
+}
+
+:root {
+  --web-background: #fff;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --radius: 0.625rem;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --chart-1: #f54900;
+  --chart-2: #009689;
+  --chart-3: #104e64;
+  --chart-4: #ffb900;
+  --chart-5: #fe9a00;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
+  --theme-var: #fff;
+  --theme-dek: #fff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+.btn-add {
+  background-color: var(--button-color, #2e7d32);
+  color: var(--button-icon-color, #ffffff);
+}
+
+.text-custom-green {
+  color: var(--custom-green);
+}
+
+.bg-custom-green {
+  background-color: var(--custom-green);
+}
+
+.text-custom-black {
+  color: var(--custom-black);
+}
+
+.text-custom-gold {
+  color: var(--custom-Gold);
+}
+
+.text-custom-lightGreen {
+  color: var(--custom-lightGreen);
+}
+
+.bg-custom-lightGreen {
+  background-color: var(--custom-lightGreen);
+}
+
+.bg-custom-gold {
+  background-color: var(--custom-Gold);
+}
+
+.css-d771x4.Mui-checked,
+.css-d771x4.MuiCheckbox-indeterminate {
+  color: white !important;
+}
+
+.css-y50yd7 {
+  background-color: var(--custom-green) !important;
+}
+
+.pac-container {
+  z-index: 999999 !important;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6467;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #737373;
+  --chart-1: #1447e6;
+  --chart-2: #00bc7d;
+  --chart-3: #fe9a00;
+  --chart-4: #ad46ff;
+  --chart-5: #ff2056;
+  --sidebar: #171717;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #737373;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* globals.css */
+.carousel-container {
+  padding: 0 !important;
+}
+
+.react-multi-carousel-list {
+  padding: 10px 0;
+}
+
+.react-multi-carousel-item {
+  padding: 0 8px;
+}
+
+.react-multi-carousel-dot-list {
+  bottom: -30px;
+}
+
+.react-multi-carousel-dot button {
+  background: #ddd;
+  border: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.react-multi-carousel-dot--active button {
+  background: #2e7d32;
+}
+
+.react-multiple-carousel__arrow {
+  background: #2e7d32 !important;
+  border: none !important;
+  color: white !important;
+  min-width: 35px !important;
+  min-height: 35px !important;
+  z-index: 10 !important;
+}
+
+.react-multiple-carousel__arrow:hover {
+  background: #2e7d32 !important;
+}
+
+.react-multiple-carousel__arrow::before {
+  font-size: 14px !important;
+}
+
+.store-content * {
+  font-family: 'Poppins', sans-serif !important;
+  color: #000 !important;
+  /* optional */
+  font-size: inherit !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+
+@keyframes popup {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-popup {
+  animation: popup 1.2s ease-in-out infinite;
+}
+
+@keyframes vibrate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  15% {
+    transform: rotate(-15deg);
+  }
+
+  30% {
+    transform: rotate(15deg);
+  }
+
+  45% {
+    transform: rotate(-10deg);
+  }
+
+  60% {
+    transform: rotate(10deg);
+  }
+
+  75% {
+    transform: rotate(-5deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-vibrate {
+  animation: vibrate 0.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes gradientWave {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes letterWave {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    color: #ffffff;
+    /* blue */
+  }
+
+  25% {
+    color: #eab308;
+    /* green */
+  }
+
+  50% {
+    transform: translateY(-10px);
+    color: #ffffff;
+    /* red */
+  }
+
+  75% {
+    color: #eab308;
+    /* yellow */
+  }
+}
+
+@keyframes statusWave {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    color: #ffffff;
+  }
+
+  50% {
+    transform: translateY(-4px);
+    color: #F67E24;
+    /* green highlight */
+  }
+}
+
+/* Hide scrollbar but allow scrolling */
+.scrollbar-hides {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hides::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1 }
+  to { opacity: 0 }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95) translate(-50%, -40%) }
+  to { opacity: 1; transform: scale(1) translate(-50%, -50%) }
+}
+
+@keyframes scaleOut {
+  from { opacity: 1; transform: scale(1) translate(-50%, -50%) }
+  to { opacity: 0; transform: scale(0.95) translate(-50%, -40%) }
+}
+
+.animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+.animate-fadeOut { animation: fadeOut 0.2s ease-in; }
+.animate-scaleIn { animation: scaleIn 0.3s ease-out; }
+.animate-scaleOut { animation: scaleOut 0.2s ease-in; }
+
+/* On mobile, hide the floating chat bubble (it overlaps the bottom nav).
+   The chat panel itself still works — it's opened from the "Help Center"
+   option in the Account menu. Drop it to the bottom since there's no
+   bubble to sit above. */
+@media (max-width: 768px) {
+  .lcw-bubble {
+    display: none !important;
+  }
+
+  .lcw-panel {
+    bottom: 16px !important;
+    right: 16px !important;
+    left: 16px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+>>>>>>> f6b823466d1f04cd6f144e5c39cd9b4d0ccf5b76

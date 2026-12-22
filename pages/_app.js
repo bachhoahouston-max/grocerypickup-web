@@ -293,7 +293,7 @@ function App({ Component, pageProps }) {
           version: APP_VERSION || "0.1.0",
         },
         body: JSON.stringify({ items, platform: "WEB" }),
-      }).catch(() => {});
+      }).catch(() => { });
     };
     const onVisibility = () => {
       if (document.visibilityState === "hidden") flush();

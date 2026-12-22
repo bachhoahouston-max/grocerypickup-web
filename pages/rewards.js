@@ -187,11 +187,10 @@ function Rewards(props) {
                 key={x.key}
                 type="button"
                 onClick={() => changeTab(x.key)}
-                className={`flex items-center justify-center gap-1.5 md:gap-2 h-11 md:h-12 rounded-full border border-b-[3px] cursor-pointer font-semibold text-sm md:text-base shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition active:translate-y-0.5 ${
-                  active
+                className={`flex items-center justify-center gap-1.5 md:gap-2 h-11 md:h-12 rounded-full border border-b-[3px] cursor-pointer font-semibold text-sm md:text-base shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition active:translate-y-0.5 ${active
                     ? "bg-[#14532D] border-[#14532D] text-white"
                     : "bg-white border-gray-200 text-[#14532D] hover:bg-gray-50"
-                }`}
+                  }`}
               >
                 <x.Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={2} />
                 <span className="truncate">{t(x.label)}</span>

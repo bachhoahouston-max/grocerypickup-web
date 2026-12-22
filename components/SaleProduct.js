@@ -245,7 +245,7 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
             </span>
           </div>
         </div>
-      
+
         {/* Image */}
         <div className="relative h-44 md:h-60">
           <Link href={url}>
@@ -265,7 +265,7 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
             </div>
           )}
         </div>
-      
+
         <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-1">
           {/* Name */}
           <h3 className="text-gray-900 font-bold text-[15px] md:text-base leading-snug line-clamp-2 min-h-[44px]">
@@ -273,14 +273,14 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
               ? item.product?.name
               : item.product?.vietnamiesName || item.product?.name}
           </h3>
-      
+
           {/* Low stock pill */}
           {!isVendorClosed && item.product?.Quantity > 0 && item.product?.Quantity < 5 && (
             <span className="self-start mt-1 bg-red-50 text-red-600 text-[12px] font-semibold px-2.5 py-0.5 rounded-full">
               {t("Only {{count}} left in stock", { count: item.product?.Quantity })}
             </span>
           )}
-      
+
           {/* Price + action */}
           <div className="mt-auto pt-1 flex items-end justify-between gap-2">
             {!isVendorClosed && (
@@ -300,7 +300,7 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
                 )}
               </div>
             )}
-      
+
             <div className="ml-auto shrink-0">
               {isVendorClosed ? (
                 <span className="bg-gray-300 text-gray-600 font-semibold px-3 py-2 rounded-xl text-xs">
