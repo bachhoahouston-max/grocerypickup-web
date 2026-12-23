@@ -268,7 +268,7 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
 
         <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-1">
           {/* Name */}
-          <h3 className="text-gray-900 font-bold text-[15px] md:text-base leading-snug line-clamp-2 min-h-[44px]">
+          <h3 className="product-name line-clamp-2 min-h-[40px]">
             {lang === "en"
               ? item.product?.name
               : item.product?.vietnamiesName || item.product?.name}
@@ -328,10 +328,10 @@ const SaleProduct = ({ item, i, url, loader, toaster }) => {
                 </div>
               ) : (
                 <button
-                  className="btn-add w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer shadow-md"
+                  className="btn-add w-[33px] h-[33px] rounded-lg flex items-center justify-center cursor-pointer shadow-md"
                   onClick={() => handleAddToCart(item)}
                 >
-                  <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
+                  <IoAddSharp className="w-[21px] h-[21px] [&_path]:stroke-[60]" />
                 </button>
               )}
             </div>
