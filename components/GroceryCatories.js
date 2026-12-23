@@ -197,7 +197,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
               alt={item.imageAltName || "Product Image"}
               fill
               sizes="(max-width: 768px) 50vw, 300px"
-              className="object-cover cursor-pointer"
+              className="object-cover md:object-contain cursor-pointer"
             // onClick={() => router.push(`/SaleDetails/${item?.product?.slug}`)}
             />
           </Link>

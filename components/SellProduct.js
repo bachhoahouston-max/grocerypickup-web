@@ -266,7 +266,7 @@ const SellProduct = ({ loader, toaster }) => {
                         alt={item.product?.name || "Product Image"}
                         fill
                         sizes="(max-width: 768px) 50vw, 300px"
-                        className="object-cover cursor-pointer"
+                        className="object-cover md:object-contain cursor-pointer"
                       />
                     </Link>
                     {isVendorClosed && (
