@@ -212,7 +212,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
 
       </div>
       <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-0.5">
-        <h3 className="text-gray-900 md:text-base text-[15px] font-bold leading-snug min-h-[44px] line-clamp-2">
+        <h3 className="product-name min-h-[40px] line-clamp-2">
           {lang === "en" ? item.name : item.vietnamiesName || item.name}
         </h3>
 
@@ -320,12 +320,12 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
             ) : (
               <div className=" rounded-full flex items-center justify-end  ">
                 <button
-                  className="btn-add w-11 h-11 rounded-xl shadow-md cursor-pointer flex items-center justify-center transition-colors"
+                  className="btn-add w-[33px] h-[33px] rounded-lg shadow-md cursor-pointer flex items-center justify-center transition-colors"
                   onClick={handleAddToCart}
                 >
                   {/* {t("Add")}
                 <FiShoppingCart className="w-5 h-5" /> */}
-                  <IoAddSharp className="w-7 h-7 [&_path]:stroke-[60]" />
+                  <IoAddSharp className="w-[21px] h-[21px] [&_path]:stroke-[60]" />
                 </button>
               </div>
             )}
