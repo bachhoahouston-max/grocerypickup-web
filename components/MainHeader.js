@@ -173,7 +173,7 @@ function MainHeader() {
         {services.map((service, index) => (
           <div
             key={index}
-            className="transition-all duration-300 rounded-2xl px-3 py-1 min-h-[65px] text-center flex items-center cursor-pointer gap-4 hover:shadow-lg border-2 border-gray-300 mb-2"
+            className="transition-all duration-300 bg-white rounded-2xl px-3 py-1 min-h-[65px] text-center flex items-center cursor-pointer gap-4 hover:shadow-lg border-2 border-gray-300 mb-2"
           >
             <div>
               {" "}

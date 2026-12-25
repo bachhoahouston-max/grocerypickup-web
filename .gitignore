@@ -46,4 +46,4 @@ Thumbs.db
 *.mov
 *.wmv
 
-.env
+config.bat
