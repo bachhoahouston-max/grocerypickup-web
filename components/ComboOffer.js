@@ -731,7 +731,7 @@ export default function ComboOfferCards(props) {
   };
 
   return (
-    <div className="py-1 md:py-6">
+    <div className={`${offers.length > 0 ? "pt-3" : ""} md:py-6`}>
       {/* Section header */}
       {/* <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
