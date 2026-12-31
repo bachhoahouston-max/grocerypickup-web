@@ -1,15 +1,16 @@
 import { Box, Truck } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const BADGES = {
   nationwide: {
     label: "Nationwide Shipping",
     icon: Box,
-    className: "bg-[#DDF5D3] border-[#B5DFA5] text-[#1B6B1F]",
+    className: "bg-[#DFFBD8] border-[#1A9A1A] text-[#046A04]",
   },
   houston: {
     label: "Houston Only",
     icon: Truck,
-    className: "bg-[#D9ECFF] border-[#AFD3F7] text-[#0B55C4]",
+    className: "bg-[#DDEEFF] border-[#0B55D8] text-[#0050DC]",
   },
 };
 
@@ -29,6 +30,7 @@ export const getShippingBadge = (product) => {
 // Takes h-7 in total; cards shorten their image by the same amount so product
 // names stay aligned with cards that have no badge.
 const ShippingBadge = ({ product }) => {
+  const { t } = useTranslation();
   const badge = getShippingBadge(product);
   if (!badge) return null;
   const Icon = badge.icon;
@@ -40,7 +42,7 @@ const ShippingBadge = ({ product }) => {
       >
         <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="w-px h-3.5 bg-current shrink-0" aria-hidden="true" />
-        <span className="truncate">{badge.label}</span>
+        <span className="truncate">{t(badge.label)}</span>
       </span>
     </div>
   );
