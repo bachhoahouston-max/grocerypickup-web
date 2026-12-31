@@ -18,6 +18,7 @@ import constant from "@/services/constant";
 import { hasOriginalPrice } from "@/services/price";
 import Image from "next/image";
 import Link from "next/link";
+import ShippingBadge, { getShippingBadge } from "./ShippingBadge";
 
 const GroceryCatories = ({ item, i, url, loader, toaster }) => {
   const router = useRouter();
@@ -190,7 +191,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
 
         </Link> */}
 
-        <div className="relative md:h-68 h-52">
+        <div className={`relative ${getShippingBadge(item) ? "md:h-61 h-45" : "md:h-68 h-52"}`}>
           <Link href={url}>
             <Image
               src={item?.varients[0]?.image[0]}
@@ -211,6 +212,7 @@ const GroceryCatories = ({ item, i, url, loader, toaster }) => {
         </div>
 
       </div>
+      <ShippingBadge product={item} />
       <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-0.5">
         <h3 className="product-name min-h-[40px] line-clamp-2">
           {lang === "en" ? item.name : item.vietnamiesName || item.name}
