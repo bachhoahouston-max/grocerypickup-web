@@ -99,7 +99,7 @@ export default function CommunityModules() {
   if (!tiles.length) return null;
 
   return (
-    <div className={`-mx-1 mt-2.5 grid gap-2 md:mt-4 md:gap-3 ${tiles.length > 1 ? "grid-cols-2" : "grid-cols-1 md:max-w-[50%]"}`}>
+    <div className={`-mx-1 mt-3 grid gap-2 md:mt-4 md:gap-3 ${tiles.length > 1 ? "grid-cols-2" : "grid-cols-1 md:max-w-[50%]"}`}>
       {tiles.map((tile) => (
         <ModuleTile key={tile.href} tile={tile} />
       ))}

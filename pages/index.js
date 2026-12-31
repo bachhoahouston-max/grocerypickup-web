@@ -88,7 +88,7 @@ export default function Home(props) {
             </div>
           </div>
           {categoriesVisible && (
-            <div className="mb-2">
+            <div className="md:mb-2">
               <Suspense fallback={<div>Loading.....</div>}>
                 <ShopByCategory loader={props.loader} toaster={props.toaster} />
               </Suspense>
@@ -384,7 +384,7 @@ function AllProducts(props) {
       </div>
 
 
-      <div className="grid md:grid-cols-6 lg:grid-cols-6 grid-cols-2 gap-2 mx-auto w-full">
+      <div className="mt-3 md:mt-0 grid md:grid-cols-6 lg:grid-cols-6 grid-cols-2 gap-2 mx-auto w-full">
         {productList.length > 0 ? (
           productList.map((item, i) => (
             <GroceryCatories
