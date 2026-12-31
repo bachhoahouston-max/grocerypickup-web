@@ -9,6 +9,7 @@ import { IoRemoveSharp, IoAddSharp } from "react-icons/io5";
 import { useTranslation } from "react-i18next";
 import { AlarmClock, Zap } from "lucide-react";
 import Link from "next/link";
+import ShippingBadge, { getShippingBadge } from "./ShippingBadge";
 
 const SellProduct = ({ loader, toaster }) => {
   const router = useRouter();
@@ -259,7 +260,7 @@ const SellProduct = ({ loader, toaster }) => {
                   </div>
 
                   {/* Image */}
-                  <div className="relative h-44 md:h-60">
+                  <div className={`relative ${getShippingBadge(item?.product) ? "h-37 md:h-53" : "h-44 md:h-60"}`}>
                     <Link href={`/SaleDetails/${item?.product?.slug}`}>
                       <Image
                         src={item.product?.varients?.[0]?.image?.[0]}
@@ -278,6 +279,7 @@ const SellProduct = ({ loader, toaster }) => {
                     )}
                   </div>
 
+                  <ShippingBadge product={item?.product} />
                   <div className="flex flex-col flex-1 px-[3px] pb-1.5 pt-1">
                     {/* Name */}
                     <h3 className="product-name line-clamp-2 min-h-[40px]">
